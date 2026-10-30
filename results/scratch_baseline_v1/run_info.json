@@ -1,0 +1,22 @@
+{
+  "experiment": "scratch_baseline_v1",
+  "model": "4-stage CNN + 2-layer Transformer Decoder",
+  "initialisation": "random",
+  "dataset": "RSICD",
+  "train_images": 8734,
+  "validation_images": 1094,
+  "seed": 42,
+  "epochs": 15,
+  "batch_size": 32,
+  "learning_rate": 0.0003,
+  "precision": "bf16",
+  "parameters": 3527267,
+  "checkpoint_selection": "minimum full validation loss",
+  "best_epoch": 10,
+  "best_val_loss": 2.6058,
+  "python": "3.13.16",
+  "pytorch": "2.11.0+cu130",
+  "cuda": "13.0",
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "test_evaluation": "not performed"
+}

@@ -228,18 +228,50 @@ src/evaluation/
 
 ## 10. Verification Status
 
-Completed:
+### Completed
 
+**Data Integrity and Evaluation Pipeline**
 - Cross-split caption overlap audit.
 - Reference loading and validation subset construction.
 - COCO metric functionality test on 20 images.
 - Full/Clean Validation oracle-style evaluation.
+- Validation of all seven evaluation metrics: BLEU-1/2/3/4, METEOR, ROUGE-L, and CIDEr.
 
-The oracle test uses a reference caption as the prediction.
-Its scores are not model performance results.
+**Integration Testing with Actual Model Predictions**
+- Successfully integrated the unified evaluation pipeline with the From-Scratch CNN–Transformer Baseline.
+- Generated one caption for each of the 1,094 validation images.
+- Verified prediction and reference image ID consistency.
+- Successfully computed all seven COCO metrics on Full Validation (1,094 images) and Clean Validation (496 images).
+- Confirmed successful end-to-end evaluation of actual model-generated captions.
 
-Pending:
+**Baseline Integration Results**
 
-- Integration testing with actual model predictions.
+| Metric | Full Validation | Clean Validation |
+|---|---:|---:|
+| BLEU-1 | 0.5687 | 0.5138 |
+| BLEU-2 | 0.4259 | 0.3468 |
+| BLEU-3 | 0.3320 | 0.2450 |
+| BLEU-4 | 0.2639 | 0.1772 |
+| METEOR | 0.2763 | 0.2266 |
+| ROUGE-L | 0.4934 | 0.3805 |
+| CIDEr | 1.3618 | 0.7344 |
+
+These results were obtained using the From-Scratch Baseline checkpoint selected at Epoch 10 based on minimum Full Validation loss.
+
+The oracle-style test uses a reference caption as the prediction and is intended only for functionality verification. Its scores are not model performance results.
+
+In contrast, the baseline integration results above were computed using actual model-generated captions.
+
+### Pending
+
+- Integration verification with the pretrained/fine-tuned VLM track.
 - Additional edge-case and regression tests.
 - Dependency version pinning for full reproducibility.
+- Final evaluation on the official Test Set (1,093 images).
+
+### Evaluation Policy
+
+- Full Validation remains the primary evaluation and checkpoint-selection set.
+- Clean Validation is used for supplementary diagnostic analysis.
+- The original RSICD data splits remain unchanged.
+- The official Test Set is reserved for final evaluation after model configurations are frozen.
