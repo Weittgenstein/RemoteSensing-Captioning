@@ -1,0 +1,36 @@
+{
+  "checkpoint_epoch": 10,
+  "num_full": 1094,
+  "num_clean": 496,
+  "normal": {
+    "full_loss": 2.6057971111795175,
+    "clean_loss": 2.8023663594678205
+  },
+  "shuffled": [
+    {
+      "seed": 42,
+      "full_loss": 3.088710056470788,
+      "clean_loss": 3.231270886799525,
+      "full_delta": 0.4829129452912704,
+      "clean_delta": 0.42890452733170426
+    },
+    {
+      "seed": 43,
+      "full_loss": 3.082048387610394,
+      "clean_loss": 3.2247793611761404,
+      "full_delta": 0.4762512764308764,
+      "clean_delta": 0.42241300170831986
+    },
+    {
+      "seed": 44,
+      "full_loss": 3.0818530963400135,
+      "clean_loss": 3.2302724588118426,
+      "full_delta": 0.47605598516049596,
+      "clean_delta": 0.427906099344022
+    }
+  ],
+  "mean_shuffled": {
+    "full_loss": 3.0842038468070654,
+    "clean_loss": 3.2287742355958358
+  }
+}
