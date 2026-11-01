@@ -1,0 +1,107 @@
+[
+  {
+    "name": "val_beam1_lp0_tta-none",
+    "checkpoint": "runs/v1_local/best.pt",
+    "checkpoint_epoch": 7,
+    "beam_size": 1,
+    "length_penalty": 0.0,
+    "tta": "none",
+    "seconds": 7.6,
+    "caption_stats": {
+      "mean_length": 11.311700182815356,
+      "unique_captions": 190,
+      "unique_caption_ratio": 0.1736745886654479,
+      "vocabulary_used": 107
+    },
+    "metrics": {
+      "full": {
+        "BLEU-1": 0.5878911444020398,
+        "BLEU-2": 0.4426996176267345,
+        "BLEU-3": 0.3488073327606816,
+        "BLEU-4": 0.2812281123248557,
+        "METEOR": 0.2756458617967617,
+        "ROUGE-L": 0.511167546173946,
+        "CIDEr": 1.4025734534668872
+      },
+      "clean": {
+        "BLEU-1": 0.5264565425022871,
+        "BLEU-2": 0.3460567220378121,
+        "BLEU-3": 0.24003387848311725,
+        "BLEU-4": 0.16861434210161982,
+        "METEOR": 0.21418071061705704,
+        "ROUGE-L": 0.39299923733205544,
+        "CIDEr": 0.7014012576287914
+      }
+    }
+  },
+  {
+    "name": "val_beam3_lp0_tta-none",
+    "checkpoint": "runs/v1_local/best.pt",
+    "checkpoint_epoch": 7,
+    "beam_size": 3,
+    "length_penalty": 0.0,
+    "tta": "none",
+    "seconds": 177.0,
+    "caption_stats": {
+      "mean_length": 10.481718464351005,
+      "unique_captions": 141,
+      "unique_caption_ratio": 0.12888482632541134,
+      "vocabulary_used": 91
+    },
+    "metrics": {
+      "full": {
+        "BLEU-1": 0.6322182589414217,
+        "BLEU-2": 0.4830735041793829,
+        "BLEU-3": 0.38515465960685535,
+        "BLEU-4": 0.31252691249297593,
+        "METEOR": 0.28022960814834436,
+        "ROUGE-L": 0.5321284034839934,
+        "CIDEr": 1.5434720486827074
+      },
+      "clean": {
+        "BLEU-1": 0.5514690774603346,
+        "BLEU-2": 0.36673197872154156,
+        "BLEU-3": 0.2561083507358369,
+        "BLEU-4": 0.18039132871678082,
+        "METEOR": 0.2108597458405882,
+        "ROUGE-L": 0.39254241468937834,
+        "CIDEr": 0.6947534844225741
+      }
+    }
+  },
+  {
+    "name": "val_beam5_lp0_tta-none",
+    "checkpoint": "runs/v1_local/best.pt",
+    "checkpoint_epoch": 7,
+    "beam_size": 5,
+    "length_penalty": 0.0,
+    "tta": "none",
+    "seconds": 178.6,
+    "caption_stats": {
+      "mean_length": 10.321755027422304,
+      "unique_captions": 130,
+      "unique_caption_ratio": 0.11882998171846434,
+      "vocabulary_used": 88
+    },
+    "metrics": {
+      "full": {
+        "BLEU-1": 0.6323788978230406,
+        "BLEU-2": 0.4855438740258579,
+        "BLEU-3": 0.3882221175122561,
+        "BLEU-4": 0.31582629809841134,
+        "METEOR": 0.27730668856682616,
+        "ROUGE-L": 0.5318332873553367,
+        "CIDEr": 1.5318595270586328
+      },
+      "clean": {
+        "BLEU-1": 0.545549738219781,
+        "BLEU-2": 0.36431025580968557,
+        "BLEU-3": 0.2536217347625531,
+        "BLEU-4": 0.17838053717346694,
+        "METEOR": 0.20586381530665315,
+        "ROUGE-L": 0.38672749817324303,
+        "CIDEr": 0.6767661175440354
+      }
+    }
+  }
+]
