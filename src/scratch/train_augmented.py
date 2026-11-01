@@ -1,26 +1,3 @@
-"""Train the Baseline v1 architecture with orientation augmentation.
-
-This is a controlled experiment against Baseline v1:
-- Same model (ScratchBaseline, ~3.53M parameters, random initialisation).
-- Same vocabulary, optimiser, learning rate, batch size, epochs and seed.
-- Same checkpoint selection (minimum Full Validation loss) and evaluation.
-- Only difference: training images are randomly rotated / flipped.
-
-Validation images are never augmented.
-
-The script reuses train_baseline.main() and only wraps its training batch
-preparation, so the two runs share exactly the same pipeline.
-
-Example:
-    python -u -m src.scratch.train_augmented \
-        --augment d4 \
-        --epochs 15 \
-        --batch-size 32 \
-        --lr 3e-4 \
-        --precision bf16 \
-        --output-dir runs/scratch_d4
-"""
-
 import argparse
 import json
 import sys

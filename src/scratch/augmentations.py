@@ -1,20 +1,3 @@
-"""Orientation augmentations for remote sensing images.
-
-Remote sensing images are captured from a top-down ("God's eye") view and
-have no canonical orientation. The RSICD annotation guidelines also forbid
-direction words (north/south, up/down, left/right), so rotating or flipping
-an image does not change whether its reference captions are correct.
-
-This makes the 8 symmetries of a square (the dihedral group D4: four 90°
-rotations, each with or without a mirror flip) label-preserving
-augmentations for this task. This is not generally true for natural images
-(an upside-down street scene is unrealistic).
-
-Two interfaces are provided:
-- random_orientation(): random transform of a PIL image (training).
-- orientation_views(): all views of a tensor batch (test-time augmentation).
-"""
-
 import random
 
 import torch
@@ -45,11 +28,6 @@ MODES = {
 
 
 def random_orientation(image, mode="d4"):
-    """Apply one uniformly sampled orientation transform to a PIL image.
-
-    Uses Python's `random` module so that the training script's seeding
-    and checkpoint RNG-state restoration also cover augmentation.
-    """
     if mode not in MODES:
         raise ValueError(f"Unknown augmentation mode: {mode}")
 
@@ -60,9 +38,6 @@ def random_orientation(image, mode="d4"):
 
 def orientation_views(images, mode="d4"):
     """Return a list of transformed copies of a [B, C, H, W] tensor batch.
-
-    Used for test-time augmentation (TTA). The first view is always the
-    original image.
     """
     if mode == "none":
         return [images]

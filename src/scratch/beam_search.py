@@ -1,30 +1,3 @@
-"""Decoding experiments for trained from-scratch checkpoints.
-
-Generates captions from a saved checkpoint (best.pt) with:
-- greedy decoding (beam size 1, identical to the baseline's generate());
-- beam search with optional length normalisation;
-- optional orientation test-time augmentation (TTA): at each decoding step
-  the next-token log-probabilities are averaged over rotated / flipped
-  views of the same image.
-
-No retraining is involved. Each configuration is scored with the shared
-unified evaluation pipeline (Full and Clean Validation).
-
-Example (Baseline v1 checkpoint, validation split):
-    python -u -m src.scratch.beam_search \
-        --checkpoint runs/scratch_baseline/best.pt \
-        --beam-sizes 1 3 5 \
-        --output-dir runs/decoding_v1
-
-With length normalisation and TTA:
-    python -u -m src.scratch.beam_search \
-        --checkpoint runs/scratch_d4/best.pt \
-        --beam-sizes 3 \
-        --length-penalty 0.7 \
-        --tta d4 \
-        --output-dir runs/decoding_d4
-"""
-
 import argparse
 import json
 import time
@@ -57,11 +30,6 @@ from src.scratch.train_baseline import (
 # ---------------------------------------------------------
 
 def normalised_score(log_prob, length, length_penalty):
-    """Score used to rank finished hypotheses.
-
-    length_penalty = 0 -> raw sum of log-probabilities (favours short
-    captions); larger values -> average log-probability per token.
-    """
     if length_penalty == 0:
         return log_prob
 
@@ -77,15 +45,7 @@ def beam_search_single(
     length_penalty=0.0,
     use_bf16=False,
 ):
-    """Beam search for one image.
 
-    Args:
-        memory: [V, N, D] visual tokens for V views of the same image
-            (V = 1 without test-time augmentation).
-
-    Returns:
-        Token IDs of the best hypothesis, without BOS / EOS.
-    """
     device = memory.device
     num_views = memory.size(0)
 
@@ -120,12 +80,10 @@ def beam_search_single(
 
         log_probs = F.log_softmax(logits[:, -1].float(), dim=-1)
 
-        # Average log-probabilities over views: [K, vocab]
         log_probs = log_probs.view(
             num_views, num_beams, -1
         ).mean(dim=0)
 
-        # Never generate padding or a second start token.
         log_probs[:, PAD_ID] = float("-inf")
         log_probs[:, BOS_ID] = float("-inf")
 
