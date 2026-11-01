@@ -49,7 +49,7 @@ def beam_search_single(
     device = memory.device
     num_views = memory.size(0)
 
-    # Each hypothesis: (token list starting with BOS, summed log-prob).
+    # token list starting with BOS, summed log-prob
     beams = [([BOS_ID], 0.0)]
     finished = []
 
@@ -123,7 +123,7 @@ def beam_search_single(
         if len(finished) >= beam_size or not beams:
             break
 
-    # Fall back to unfinished hypotheses at the length limit.
+    # Fall back to unfinished hypotheses
     if not finished:
         finished = [
             (seq, score, len(seq) - 1) for seq, score in beams
@@ -199,7 +199,6 @@ def generate_predictions(
 
 
 def caption_statistics(predictions):
-    """Simple diversity statistics of generated captions."""
     captions = list(predictions.values())
     words = [caption.split() for caption in captions]
 
@@ -389,7 +388,6 @@ def main():
             },
         }
 
-        # Replace an earlier run with the same name.
         summary = [r for r in summary if r["name"] != name]
         summary.append(row)
 

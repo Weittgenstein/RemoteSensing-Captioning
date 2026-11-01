@@ -42,12 +42,11 @@ def main():
 
         return original_prepare_batch(batch, stoi, device, training)
 
-    # run_epoch() looks up prepare_batch from the module at call time.
+    # run_epoch() looks up prepare_batch
     base.prepare_batch = prepare_batch_augmented
 
     print(f"=== Orientation augmentation: {aug_args.augment} ===")
 
-    # Record the augmentation setting next to the checkpoints.
     output_dir = Path("runs/scratch_baseline")
     for i, arg in enumerate(remaining):
         if arg == "--output-dir" and i + 1 < len(remaining):
@@ -69,8 +68,7 @@ def main():
                 "Resume with the same setting."
             )
 
-    # train_baseline refuses to overwrite an existing run without
-    # --resume; do not overwrite that run's record either.
+
     existing_run = (
         "--resume" not in remaining
         and (
