@@ -1,0 +1,14 @@
+{
+  "mode": "zero_shot",
+  "zero_shot": true,
+  "predict_only": false,
+  "eval_test": false,
+  "model_name": "microsoft/git-base-coco",
+  "batch_size": 8,
+  "num_beams": 5,
+  "max_text_len": 40,
+  "num_workers": 0,
+  "output_dir": "c:\\Users\\ichen\\Documents\\UNSW\\COMP9444\\RemoteSensing-Captioning\\results\\git_zeroshot",
+  "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "torch": "2.15.0+cu132"
+}
