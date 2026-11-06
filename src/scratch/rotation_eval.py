@@ -8,7 +8,7 @@ from torch.utils.data import DataLoader
 from src.data.rsicd_dataset import RSICDDataset, collate_raw_batch
 from src.evaluation.evaluate import evaluate
 from src.scratch.augmentations import orientation_views
-from src.scratch.baseline_model import ScratchBaseline
+from src.scratch.resnet_model import build_model
 from src.scratch.train_baseline import (
     configure_precision,
     decode_caption,
@@ -83,11 +83,8 @@ def main():
     itos = checkpoint["itos"]
     config = checkpoint["model_config"]
 
-    model = ScratchBaseline(
-        vocab_size=config["vocab_size"],
-        d_model=config["d_model"],
-        max_len=config["max_len"],
-    ).to(device)
+    # v1 or v2, from the checkpoint's "architecture" key.
+    model = build_model(config).to(device)
 
     model.load_state_dict(checkpoint["model_state"])
 

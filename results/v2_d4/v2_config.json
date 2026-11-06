@@ -1,0 +1,37 @@
+{
+  "experiment": "v2_d4",
+  "architecture": "v2_resnet18",
+  "augment": "d4",
+  "num_transforms": 8,
+  "config_file": "configs/scratch/v2_d4.json",
+  "config": {
+    "experiment": "v2_d4",
+    "description": "Random-init ResNet18 + v1 decoder with random D4 orientation augmentation on training images. Otherwise identical to v2_initial.",
+    "augment": "d4",
+    "epochs": 30,
+    "batch_size": 32,
+    "lr": 0.0003,
+    "seed": 42,
+    "num_workers": 2,
+    "precision": "auto",
+    "output_dir": "runs/v2_d4"
+  },
+  "train_baseline_args": [
+    "--output-dir",
+    "runs/v2_d4",
+    "--epochs",
+    "30",
+    "--batch-size",
+    "32",
+    "--lr",
+    "0.0003",
+    "--seed",
+    "42",
+    "--num-workers",
+    "2",
+    "--precision",
+    "auto",
+    "--output-dir",
+    "runs/v2_d4"
+  ]
+}

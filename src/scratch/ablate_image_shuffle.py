@@ -12,7 +12,7 @@ from src.data.rsicd_dataset import (
     collate_raw_batch,
 )
 from src.evaluation.references import load_reference_sets
-from src.scratch.baseline_model import ScratchBaseline
+from src.scratch.resnet_model import build_model
 from src.scratch.train_baseline import run_epoch
 
 
@@ -139,8 +139,9 @@ def main():
         weights_only=True,
     )
 
-    model = ScratchBaseline(
-        **checkpoint["model_config"]
+    # v1 or v2, from the checkpoint's "architecture" key.
+    model = build_model(
+        checkpoint["model_config"]
     ).to(device)
 
     model.load_state_dict(checkpoint["model_state"])

@@ -1,0 +1,12 @@
+{
+  "experiment": "v2_d4",
+  "description": "Random-init ResNet18 + v1 decoder with random D4 orientation augmentation on training images. Otherwise identical to v2_initial.",
+  "augment": "d4",
+  "epochs": 30,
+  "batch_size": 32,
+  "lr": 0.0003,
+  "seed": 42,
+  "num_workers": 2,
+  "precision": "auto",
+  "output_dir": "runs/v2_d4"
+}
