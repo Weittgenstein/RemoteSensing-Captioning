@@ -1,0 +1,322 @@
+{
+  "views": [
+    {
+      "model": "blip_no_rotate_aug",
+      "checkpoint_epoch": 3,
+      "view": "rot0",
+      "num_beams": 3,
+      "same_caption_as_original": 1.0,
+      "metrics": {
+        "full": {
+          "BLEU-1": 0.7965001411232668,
+          "BLEU-2": 0.6896093985289903,
+          "BLEU-3": 0.6019807411032437,
+          "BLEU-4": 0.5281226099088872,
+          "METEOR": 0.412873980658009,
+          "ROUGE-L": 0.7173158715919932,
+          "CIDEr": 2.92522724564649
+        },
+        "clean": {
+          "BLEU-1": 0.7262952101660358,
+          "BLEU-2": 0.5904259750254824,
+          "BLEU-3": 0.48340151972806067,
+          "BLEU-4": 0.3975462962886731,
+          "METEOR": 0.3450509084715297,
+          "ROUGE-L": 0.5896552950753856,
+          "CIDEr": 1.8905509613443985
+        }
+      }
+    },
+    {
+      "model": "blip_no_rotate_aug",
+      "checkpoint_epoch": 3,
+      "view": "rot90",
+      "num_beams": 3,
+      "same_caption_as_original": 0.6243144424131627,
+      "metrics": {
+        "full": {
+          "BLEU-1": 0.7929709465791197,
+          "BLEU-2": 0.6835229641365215,
+          "BLEU-3": 0.5948329210197898,
+          "BLEU-4": 0.5218348358991778,
+          "METEOR": 0.4099495321309363,
+          "ROUGE-L": 0.7114648487068365,
+          "CIDEr": 2.9012967986909817
+        },
+        "clean": {
+          "BLEU-1": 0.722580645161149,
+          "BLEU-2": 0.581966695095872,
+          "BLEU-3": 0.47247915251082606,
+          "BLEU-4": 0.38758372237111205,
+          "METEOR": 0.34015224719995835,
+          "ROUGE-L": 0.5786827483000913,
+          "CIDEr": 1.8820601045078516
+        }
+      }
+    },
+    {
+      "model": "blip_no_rotate_aug",
+      "checkpoint_epoch": 3,
+      "view": "rot180",
+      "num_beams": 3,
+      "same_caption_as_original": 0.6773308957952467,
+      "metrics": {
+        "full": {
+          "BLEU-1": 0.7897091722594342,
+          "BLEU-2": 0.6809627558133982,
+          "BLEU-3": 0.5915351825110101,
+          "BLEU-4": 0.5164428255663099,
+          "METEOR": 0.4102233424020327,
+          "ROUGE-L": 0.711743949545461,
+          "CIDEr": 2.868686515434138
+        },
+        "clean": {
+          "BLEU-1": 0.7231517509726219,
+          "BLEU-2": 0.5851688913774626,
+          "BLEU-3": 0.47594375191628907,
+          "BLEU-4": 0.3884164590103464,
+          "METEOR": 0.3441276088461707,
+          "ROUGE-L": 0.5843376543980401,
+          "CIDEr": 1.895116326068637
+        }
+      }
+    },
+    {
+      "model": "blip_no_rotate_aug",
+      "checkpoint_epoch": 3,
+      "view": "rot270",
+      "num_beams": 3,
+      "same_caption_as_original": 0.6352833638025595,
+      "metrics": {
+        "full": {
+          "BLEU-1": 0.7891684594518016,
+          "BLEU-2": 0.6788380475467365,
+          "BLEU-3": 0.589292236079724,
+          "BLEU-4": 0.5150602053991089,
+          "METEOR": 0.4087266620496414,
+          "ROUGE-L": 0.7077741220124066,
+          "CIDEr": 2.8733919453873984
+        },
+        "clean": {
+          "BLEU-1": 0.7200700798129802,
+          "BLEU-2": 0.5793084433114626,
+          "BLEU-3": 0.46934841940974037,
+          "BLEU-4": 0.38357597139272276,
+          "METEOR": 0.34121084529053597,
+          "ROUGE-L": 0.5759521546357534,
+          "CIDEr": 1.8390308869130494
+        }
+      }
+    },
+    {
+      "model": "blip_no_rotate_aug",
+      "checkpoint_epoch": 3,
+      "view": "flip_rot0",
+      "num_beams": 3,
+      "same_caption_as_original": 0.7614259597806216,
+      "metrics": {
+        "full": {
+          "BLEU-1": 0.7950889077052596,
+          "BLEU-2": 0.6863912246838105,
+          "BLEU-3": 0.5983447779407763,
+          "BLEU-4": 0.5249239205403817,
+          "METEOR": 0.4118589088621594,
+          "ROUGE-L": 0.7150420154393704,
+          "CIDEr": 2.9256271697116136
+        },
+        "clean": {
+          "BLEU-1": 0.7253134796236823,
+          "BLEU-2": 0.5869884014535123,
+          "BLEU-3": 0.4784396608096256,
+          "BLEU-4": 0.3919201921104318,
+          "METEOR": 0.3439108733796827,
+          "ROUGE-L": 0.5881534013174369,
+          "CIDEr": 1.8910209144769392
+        }
+      }
+    },
+    {
+      "model": "blip_no_rotate_aug",
+      "checkpoint_epoch": 3,
+      "view": "flip_rot90",
+      "num_beams": 3,
+      "same_caption_as_original": 0.6270566727605119,
+      "metrics": {
+        "full": {
+          "BLEU-1": 0.7910795931696565,
+          "BLEU-2": 0.6824850350136962,
+          "BLEU-3": 0.5940669903003939,
+          "BLEU-4": 0.520654858693372,
+          "METEOR": 0.4105217065666868,
+          "ROUGE-L": 0.7125377259382658,
+          "CIDEr": 2.8808133377518947
+        },
+        "clean": {
+          "BLEU-1": 0.721442495126565,
+          "BLEU-2": 0.581637914288865,
+          "BLEU-3": 0.4717298063289782,
+          "BLEU-4": 0.38496721572045906,
+          "METEOR": 0.34029714826893487,
+          "ROUGE-L": 0.5790443250930047,
+          "CIDEr": 1.8416096558290411
+        }
+      }
+    },
+    {
+      "model": "blip_no_rotate_aug",
+      "checkpoint_epoch": 3,
+      "view": "flip_rot180",
+      "num_beams": 3,
+      "same_caption_as_original": 0.6727605118829981,
+      "metrics": {
+        "full": {
+          "BLEU-1": 0.7921321941600984,
+          "BLEU-2": 0.6842642123293932,
+          "BLEU-3": 0.5964346878687234,
+          "BLEU-4": 0.5220148605629458,
+          "METEOR": 0.4101005638700448,
+          "ROUGE-L": 0.713329495402754,
+          "CIDEr": 2.8812485014014775
+        },
+        "clean": {
+          "BLEU-1": 0.721896955503372,
+          "BLEU-2": 0.5847378477364205,
+          "BLEU-3": 0.478139883634379,
+          "BLEU-4": 0.39169741055691387,
+          "METEOR": 0.3424377637496286,
+          "ROUGE-L": 0.5841700332406731,
+          "CIDEr": 1.899206974792539
+        }
+      }
+    },
+    {
+      "model": "blip_no_rotate_aug",
+      "checkpoint_epoch": 3,
+      "view": "flip_rot270",
+      "num_beams": 3,
+      "same_caption_as_original": 0.6334552102376599,
+      "metrics": {
+        "full": {
+          "BLEU-1": 0.7961292747086812,
+          "BLEU-2": 0.686786235770716,
+          "BLEU-3": 0.5973877204349637,
+          "BLEU-4": 0.5229164746613216,
+          "METEOR": 0.41085895392342775,
+          "ROUGE-L": 0.7144272166638681,
+          "CIDEr": 2.887867927300624
+        },
+        "clean": {
+          "BLEU-1": 0.728577044025014,
+          "BLEU-2": 0.5855502698290631,
+          "BLEU-3": 0.47247589461129524,
+          "BLEU-4": 0.3834627718877607,
+          "METEOR": 0.3411795371580701,
+          "ROUGE-L": 0.5812404432565619,
+          "CIDEr": 1.8223512580760808
+        }
+      }
+    }
+  ],
+  "changed_examples": {
+    "319": {
+      "rot0": "many planes are parked in an airport",
+      "rot90": "many planes are parked near several terminals in an airport",
+      "rot180": "many planes are parked near several terminals in an airport",
+      "rot270": "many planes are parked near several terminals in an airport",
+      "flip_rot0": "many planes are parked in an airport",
+      "flip_rot90": "many planes are parked near a terminal in an airport",
+      "flip_rot180": "many planes are parked in an airport",
+      "flip_rot270": "many planes are parked near a terminal in an airport"
+    },
+    "321": {
+      "rot0": "many planes are parked near a terminal in an airport",
+      "rot90": "several planes are parked near a terminal in an airport",
+      "rot180": "many planes are in an airport",
+      "rot270": "several planes are parked near a terminal in an airport",
+      "flip_rot0": "many planes are parked near a terminal in an airport",
+      "flip_rot90": "many planes are parked near a terminal in an airport",
+      "flip_rot180": "many planes are parked near a terminal in an airport",
+      "flip_rot270": "several planes are parked near a terminal in an airport"
+    },
+    "322": {
+      "rot0": "many planes are parked in an airport",
+      "rot90": "many planes are in an airport",
+      "rot180": "many planes are parked in an airport",
+      "rot270": "many planes are parked in an airport",
+      "flip_rot0": "many planes are parked in an airport",
+      "flip_rot90": "many planes are parked in an airport",
+      "flip_rot180": "many planes are parked in an airport",
+      "flip_rot270": "some planes are parked in an airport"
+    },
+    "323": {
+      "rot0": "many planes are parked near a terminal in an airport",
+      "rot90": "some planes are parked near a terminal in an airport",
+      "rot180": "many planes are in an airport",
+      "rot270": "many planes are parked near a terminal in an airport",
+      "flip_rot0": "many planes are parked in an airport",
+      "flip_rot90": "some planes are parked near a terminal in an airport",
+      "flip_rot180": "many planes are in an airport",
+      "flip_rot270": "many planes are parked near a terminal in an airport"
+    },
+    "324": {
+      "rot0": "many planes are parked in an airport",
+      "rot90": "many planes are in an airport",
+      "rot180": "many planes are in an airport",
+      "rot270": "many planes are in an airport near some buildings",
+      "flip_rot0": "many planes are in an airport",
+      "flip_rot90": "many planes are in an airport near some buildings",
+      "flip_rot180": "many planes are in an airport",
+      "flip_rot270": "many planes are in an airport near some buildings"
+    },
+    "325": {
+      "rot0": "several planes are in an airport near some buildings",
+      "rot90": "some buildings are in two sides of a road in an industrial area",
+      "rot180": "several planes are in an airport near some buildings",
+      "rot270": "several buildings are near a piece of bareland",
+      "flip_rot0": "several planes are in an airport near many buildings",
+      "flip_rot90": "several buildings are in two sides of a railway station",
+      "flip_rot180": "several planes are in an airport near some buildings",
+      "flip_rot270": "several buildings are near a piece of bareland"
+    },
+    "327": {
+      "rot0": "some planes are parked near a terminal in an airport",
+      "rot90": "some planes are parked near a terminal in an airport",
+      "rot180": "some planes are parked near a terminal in an airport",
+      "rot270": "some planes are parked near a terminal in an airport",
+      "flip_rot0": "many planes are parked near a terminal in an airport",
+      "flip_rot90": "some planes are parked near a terminal in an airport",
+      "flip_rot180": "some planes are parked near a terminal in an airport",
+      "flip_rot270": "some planes are parked near a terminal in an airport"
+    },
+    "328": {
+      "rot0": "many planes are in an airport",
+      "rot90": "many planes are in an airport",
+      "rot180": "many planes are in an airport",
+      "rot270": "many planes are in an airport",
+      "flip_rot0": "many planes are parked near a terminal in an airport",
+      "flip_rot90": "many planes are in an airport",
+      "flip_rot180": "many planes are in an airport",
+      "flip_rot270": "many planes are in an airport"
+    },
+    "329": {
+      "rot0": "many planes are parked near a terminal in an airport",
+      "rot90": "many planes are parked in an airport",
+      "rot180": "many planes are parked near a terminal in an airport",
+      "rot270": "many planes are parked near a terminal in an airport",
+      "flip_rot0": "many planes are parked near a terminal in an airport",
+      "flip_rot90": "many planes are parked in an airport",
+      "flip_rot180": "many planes are parked near a terminal in an airport",
+      "flip_rot270": "many planes are parked near a terminal in an airport"
+    },
+    "330": {
+      "rot0": "many planes are parked in an airport",
+      "rot90": "many planes are parked in an airport",
+      "rot180": "many planes are parked in an airport",
+      "rot270": "many planes are parked in an airport",
+      "flip_rot0": "many planes are parked in an airport",
+      "flip_rot90": "many planes are parked in an airport",
+      "flip_rot180": "many planes are in an airport near several buildings",
+      "flip_rot270": "many planes are parked in an airport"
+    }
+  }
+}
