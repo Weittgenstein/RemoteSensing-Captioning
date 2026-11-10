@@ -1,0 +1,1979 @@
+{
+  "min_reference_hit": 0.7,
+  "reference_hit_by_class": {
+    "airport": 0.9095238095238095,
+    "bareland": 0.7354838709677419,
+    "baseballfield": 0.85,
+    "beach": 0.76,
+    "bridge": 0.808695652173913,
+    "center": 0.13076923076923078,
+    "church": 0.8416666666666667,
+    "commercial": 0.5657142857142857,
+    "denseresidential": 0.8146341463414634,
+    "desert": 0.8666666666666667,
+    "farmland": 0.7567567567567568,
+    "forest": 0.872,
+    "industrial": 0.9230769230769231,
+    "meadow": 0.6642857142857143,
+    "mediumresidential": 0.8275862068965517,
+    "mountain": 0.8941176470588236,
+    "park": 0.9314285714285714,
+    "parking": 0.9743589743589743,
+    "playground": 0.7783783783783784,
+    "pond": 0.8095238095238095,
+    "port": 0.9025641025641026,
+    "railwaystation": 0.8923076923076924,
+    "resort": 0.5862068965517241,
+    "river": 0.9170731707317074,
+    "school": 0.92,
+    "sparseresidential": 0.07333333333333333,
+    "square": 0.9212121212121213,
+    "stadium": 0.8827586206896552,
+    "storagetanks": 0.81,
+    "viaduct": 0.8428571428571429
+  },
+  "classes_kept": [
+    "airport",
+    "bareland",
+    "baseballfield",
+    "beach",
+    "bridge",
+    "church",
+    "denseresidential",
+    "desert",
+    "farmland",
+    "forest",
+    "industrial",
+    "mediumresidential",
+    "mountain",
+    "park",
+    "parking",
+    "playground",
+    "pond",
+    "port",
+    "railwaystation",
+    "river",
+    "school",
+    "square",
+    "stadium",
+    "storagetanks",
+    "viaduct"
+  ],
+  "num_images": 879,
+  "rotated_views": [
+    "rot90",
+    "rot180",
+    "rot270",
+    "flip_rot0",
+    "flip_rot90",
+    "flip_rot180",
+    "flip_rot270"
+  ],
+  "models": {
+    "V1 Local": {
+      "pairs": 6153,
+      "counts": {
+        "identical": 3836,
+        "rephrased": 513,
+        "scene_lost": 302,
+        "scene_found": 259,
+        "both_miss": 1243
+      },
+      "shares": {
+        "identical": 0.6234357224118316,
+        "rephrased": 0.083373963920039,
+        "scene_lost": 0.04908174874045181,
+        "scene_found": 0.04209328782707622,
+        "both_miss": 0.20201527710060133
+      },
+      "exact_match": 0.6234357224118316,
+      "scene_stability": 0.908824963432472,
+      "changed_captions": 2317,
+      "rephrased_share_of_changed": 0.22140699179974105,
+      "scene_accuracy_by_view": {
+        "rot0": 0.42093287827076226,
+        "rot90": 0.4197952218430034,
+        "rot180": 0.4072810011376564,
+        "rot270": 0.4254835039817975,
+        "flip_rot0": 0.40955631399317405,
+        "flip_rot90": 0.41638225255972694,
+        "flip_rot180": 0.40386803185437997,
+        "flip_rot270": 0.4152445961319681
+      }
+    },
+    "V2 Initial": {
+      "pairs": 6153,
+      "counts": {
+        "identical": 2975,
+        "rephrased": 911,
+        "scene_lost": 469,
+        "scene_found": 441,
+        "both_miss": 1357
+      },
+      "shares": {
+        "identical": 0.48350398179749715,
+        "rephrased": 0.14805785795546889,
+        "scene_lost": 0.07622298065984073,
+        "scene_found": 0.07167235494880546,
+        "both_miss": 0.22054282463838779
+      },
+      "exact_match": 0.48350398179749715,
+      "scene_stability": 0.8521046643913538,
+      "changed_captions": 3178,
+      "rephrased_share_of_changed": 0.2866582756450598,
+      "scene_accuracy_by_view": {
+        "rot0": 0.5255972696245734,
+        "rot90": 0.5130830489192264,
+        "rot180": 0.5369738339021616,
+        "rot270": 0.5187713310580204,
+        "flip_rot0": 0.5255972696245734,
+        "flip_rot90": 0.5221843003412969,
+        "flip_rot180": 0.5130830489192264,
+        "flip_rot270": 0.5176336746302617
+      }
+    },
+    "V2 + D4": {
+      "pairs": 6153,
+      "counts": {
+        "identical": 3539,
+        "rephrased": 714,
+        "scene_lost": 279,
+        "scene_found": 284,
+        "both_miss": 1337
+      },
+      "shares": {
+        "identical": 0.5751665854054933,
+        "rephrased": 0.11604095563139932,
+        "scene_lost": 0.045343734763529986,
+        "scene_found": 0.04615634649764343,
+        "both_miss": 0.21729237770193402
+      },
+      "exact_match": 0.5751665854054933,
+      "scene_stability": 0.9084999187388266,
+      "changed_captions": 2614,
+      "rephrased_share_of_changed": 0.27314460596786533,
+      "scene_accuracy_by_view": {
+        "rot0": 0.459613196814562,
+        "rot90": 0.459613196814562,
+        "rot180": 0.4653014789533561,
+        "rot270": 0.4664391353811149,
+        "flip_rot0": 0.4641638225255973,
+        "flip_rot90": 0.46188850967007966,
+        "flip_rot180": 0.4482366325369738,
+        "flip_rot270": 0.45733788395904434
+      }
+    }
+  },
+  "examples": {
+    "first_model_loses_scene": [
+      {
+        "image_id": "324",
+        "scene": "airport",
+        "references": [
+          "many planes are parked in an airport .",
+          "many planes are parked in an airport .",
+          "many planes are parked in an airport .",
+          "many planes are parked in an airport .",
+          "many planes are parked in an airport ."
+        ],
+        "captions": {
+          "V1 Local": {
+            "rot0": "many planes are parked in an airport near a parking lot .",
+            "rot90": "many buildings and some green trees are in two sides of a railway station .",
+            "rot180": "many buildings and some green trees are in an industrial area .",
+            "rot270": "many buildings and some green trees are in two sides of a railway station .",
+            "flip_rot0": "many buildings and some green trees are in an industrial area .",
+            "flip_rot90": "many planes are in an airport near some buildings and green trees .",
+            "flip_rot180": "many buildings and some green trees are in an industrial area .",
+            "flip_rot270": "many planes are parked in an airport near a parking lot ."
+          },
+          "V2 Initial": {
+            "rot0": "many planes are parked near a terminal in an airport .",
+            "rot90": "many planes are parked in an airport near a parking lot .",
+            "rot180": "many planes are parked in an airport near a parking lot .",
+            "rot270": "many planes are in an airport near some buildings .",
+            "flip_rot0": "many planes are parked in an airport near a parking lot .",
+            "flip_rot90": "many planes are parked in an airport near a parking lot .",
+            "flip_rot180": "many buildings and bareland are in an industrial area .",
+            "flip_rot270": "many planes are parked near a terminal in an airport ."
+          },
+          "V2 + D4": {
+            "rot0": "many buildings are in two sides of a railway station .",
+            "rot90": "many buildings are in two sides of a railway station .",
+            "rot180": "many buildings are in two sides of a railway station .",
+            "rot270": "many buildings are in two sides of a railway station .",
+            "flip_rot0": "many buildings are in two sides of a railway station .",
+            "flip_rot90": "many buildings are in two sides of a railway station .",
+            "flip_rot180": "many buildings are in an industrial area .",
+            "flip_rot270": "many buildings are in two sides of a railway station ."
+          }
+        },
+        "categories": {
+          "V1 Local": [
+            "scene_lost",
+            "scene_lost",
+            "scene_lost",
+            "scene_lost",
+            "rephrased",
+            "scene_lost",
+            "identical"
+          ],
+          "V2 Initial": [
+            "rephrased",
+            "rephrased",
+            "rephrased",
+            "rephrased",
+            "rephrased",
+            "scene_lost",
+            "identical"
+          ],
+          "V2 + D4": [
+            "identical",
+            "identical",
+            "identical",
+            "identical",
+            "identical",
+            "both_miss",
+            "identical"
+          ]
+        }
+      },
+      {
+        "image_id": "327",
+        "scene": "airport",
+        "references": [
+          "the ground has a large and small aircraft .",
+          "the airport facilities are complete .",
+          "five planes are near a large building in an airport .",
+          "five planes are near a large building in an airport .",
+          "the ground has a large and small aircraft ."
+        ],
+        "captions": {
+          "V1 Local": {
+            "rot0": "many planes are in an airport .",
+            "rot90": "many planes are in an airport .",
+            "rot180": "many planes are in an airport .",
+            "rot270": "many planes are in an airport .",
+            "flip_rot0": "many buildings are in an industrial area .",
+            "flip_rot90": "many planes are in an airport .",
+            "flip_rot180": "many buildings are in an industrial area .",
+            "flip_rot270": "many planes are in an airport ."
+          },
+          "V2 Initial": {
+            "rot0": "many buildings are in an industrial area .",
+            "rot90": "many buildings are in an industrial area .",
+            "rot180": "a large number of trees were planted around the factory .",
+            "rot270": "many buildings are in an industrial area .",
+            "flip_rot0": "many buildings are in an industrial area .",
+            "flip_rot90": "a piece of ocean is near a yellow beach .",
+            "flip_rot180": "many buildings are in an industrial area .",
+            "flip_rot270": "many buildings are in an industrial area ."
+          },
+          "V2 + D4": {
+            "rot0": "many buildings are in an industrial area .",
+            "rot90": "many buildings are in an industrial area .",
+            "rot180": "many buildings are in an industrial area .",
+            "rot270": "many buildings are in an industrial area .",
+            "flip_rot0": "many buildings are in an industrial area .",
+            "flip_rot90": "it is a large piece of yellow mountain .",
+            "flip_rot180": "many buildings are in an industrial area .",
+            "flip_rot270": "many buildings are in an industrial area ."
+          }
+        },
+        "categories": {
+          "V1 Local": [
+            "identical",
+            "identical",
+            "identical",
+            "scene_lost",
+            "identical",
+            "scene_lost",
+            "identical"
+          ],
+          "V2 Initial": [
+            "identical",
+            "both_miss",
+            "identical",
+            "identical",
+            "both_miss",
+            "identical",
+            "identical"
+          ],
+          "V2 + D4": [
+            "identical",
+            "identical",
+            "identical",
+            "identical",
+            "both_miss",
+            "identical",
+            "identical"
+          ]
+        }
+      },
+      {
+        "image_id": "339",
+        "scene": "airport",
+        "references": [
+          "some planes are parked in an airport .",
+          "some planes are parked in an airport .",
+          "some planes are parked in an airport .",
+          "some planes are parked in an airport .",
+          "some planes are parked in an airport ."
+        ],
+        "captions": {
+          "V1 Local": {
+            "rot0": "many planes are parked in an airport near a parking lot .",
+            "rot90": "many planes are parked in an airport near a parking lot .",
+            "rot180": "many planes are parked in an airport near a parking lot .",
+            "rot270": "many planes are parked in an airport near a parking lot .",
+            "flip_rot0": "many planes are parked in an airport near a parking lot .",
+            "flip_rot90": "many planes are parked in an airport near a parking lot .",
+            "flip_rot180": "many planes are parked in an airport near a parking lot .",
+            "flip_rot270": "many cars are parked in a parking lot near a building ."
+          },
+          "V2 Initial": {
+            "rot0": "many planes are parked in an airport .",
+            "rot90": "many planes are parked in an airport near a parking lot .",
+            "rot180": "many planes are parked in an airport .",
+            "rot270": "many planes are parked in an airport near a parking lot .",
+            "flip_rot0": "many planes are parked in an airport near a parking lot .",
+            "flip_rot90": "many planes are parked in an airport near a parking lot .",
+            "flip_rot180": "many planes are parked in an airport near a parking lot .",
+            "flip_rot270": "many planes are parked in an airport near a parking lot ."
+          },
+          "V2 + D4": {
+            "rot0": "many buildings are in two sides of a railway station .",
+            "rot90": "many buildings are in an industrial area .",
+            "rot180": "many buildings are in an industrial area .",
+            "rot270": "many buildings are in two sides of a railway station .",
+            "flip_rot0": "many buildings are in an industrial area .",
+            "flip_rot90": "many buildings are in an industrial area .",
+            "flip_rot180": "many buildings are in an industrial area .",
+            "flip_rot270": "many buildings are in two sides of a railway station ."
+          }
+        },
+        "categories": {
+          "V1 Local": [
+            "identical",
+            "identical",
+            "identical",
+            "identical",
+            "identical",
+            "identical",
+            "scene_lost"
+          ],
+          "V2 Initial": [
+            "rephrased",
+            "identical",
+            "rephrased",
+            "rephrased",
+            "rephrased",
+            "rephrased",
+            "rephrased"
+          ],
+          "V2 + D4": [
+            "both_miss",
+            "both_miss",
+            "identical",
+            "both_miss",
+            "both_miss",
+            "both_miss",
+            "identical"
+          ]
+        }
+      },
+      {
+        "image_id": "343",
+        "scene": "airport",
+        "references": [
+          "many cars and white planes in it .",
+          "the airport is surrounded by green land and green plants .",
+          "a plane is in an airport near a parking lot .",
+          "a plane is in an airport near a parking lot .",
+          "many cars and white planes in it ."
+        ],
+        "captions": {
+          "V1 Local": {
+            "rot0": "many planes are parked in an airport near a parking lot .",
+            "rot90": "many planes are parked in an airport near a parking lot .",
+            "rot180": "many planes are parked in an airport near a parking lot .",
+            "rot270": "many planes are parked in an airport near a parking lot .",
+            "flip_rot0": "many buildings and some green trees are in two sides of a railway station .",
+            "flip_rot90": "many green trees and some buildings are in two sides of a railway station .",
+            "flip_rot180": "many planes are parked in an airport near a parking lot .",
+            "flip_rot270": "many planes are parked in an airport near a parking lot ."
+          },
+          "V2 Initial": {
+            "rot0": "many planes are parked in an airport near a parking lot .",
+            "rot90": "many planes are parked in an airport .",
+            "rot180": "many planes are parked in an airport near a parking lot .",
+            "rot270": "many planes are parked in an airport near a parking lot .",
+            "flip_rot0": "many planes are parked in an airport near a parking lot .",
+            "flip_rot90": "many planes are parked in an airport .",
+            "flip_rot180": "many planes are parked in an airport near a parking lot .",
+            "flip_rot270": "many planes are parked in an airport ."
+          },
+          "V2 + D4": {
+            "rot0": "many planes are parked in an airport near several buildings .",
+            "rot90": "many planes are parked in an airport .",
+            "rot180": "many planes are in an airport near some buildings and green trees .",
+            "rot270": "many planes are in an airport near some buildings .",
+            "flip_rot0": "many planes are in an airport near some buildings and green trees .",
+            "flip_rot90": "many planes are parked in an airport .",
+            "flip_rot180": "many planes are parked in an airport near several buildings .",
+            "flip_rot270": "many planes are in an airport near some buildings ."
+          }
+        },
+        "categories": {
+          "V1 Local": [
+            "identical",
+            "identical",
+            "identical",
+            "scene_lost",
+            "scene_lost",
+            "identical",
+            "identical"
+          ],
+          "V2 Initial": [
+            "rephrased",
+            "identical",
+            "identical",
+            "identical",
+            "rephrased",
+            "identical",
+            "rephrased"
+          ],
+          "V2 + D4": [
+            "rephrased",
+            "rephrased",
+            "rephrased",
+            "rephrased",
+            "rephrased",
+            "identical",
+            "rephrased"
+          ]
+        }
+      },
+      {
+        "image_id": "346",
+        "scene": "airport",
+        "references": [
+          "around the airport traffic is very convenient .",
+          "there is a village not far from the airport .",
+          "the edge of tarmac to dock with the plan .",
+          "there are two take-off and landing runway .",
+          "several planes are near a building with parking lots and runways ."
+        ],
+        "captions": {
+          "V1 Local": {
+            "rot0": "many planes are in an airport near some buildings and green trees .",
+            "rot90": "a large number of cars parked near the airport plains .",
+            "rot180": "many buildings and some green trees are in two sides of a railway station .",
+            "rot270": "many planes are parked in an airport near a parking lot .",
+            "flip_rot0": "many buildings and some green trees are in two sides of a railway station .",
+            "flip_rot90": "a large number of cars parked near the airport plains .",
+            "flip_rot180": "a large number of cars parked near the airport plains .",
+            "flip_rot270": "a large number of cars parked near the airport plains ."
+          },
+          "V2 Initial": {
+            "rot0": "many planes are parked in an airport .",
+            "rot90": "many planes are parked in an airport near a parking lot .",
+            "rot180": "many planes are parked in an airport near a parking lot .",
+            "rot270": "many planes are parked in an airport .",
+            "flip_rot0": "many planes are parked in an airport near a parking lot .",
+            "flip_rot90": "many buildings and some green trees are around a playground .",
+            "flip_rot180": "many pieces of farmlands are together .",
+            "flip_rot270": "many planes are parked in an airport near a parking lot ."
+          },
+          "V2 + D4": {
+            "rot0": "many planes are in an airport near some buildings .",
+            "rot90": "many planes are in an airport near some buildings .",
+            "rot180": "many planes are parked in an airport near several buildings .",
+            "rot270": "many planes are parked in an airport .",
+            "flip_rot0": "many planes are in an airport near some buildings .",
+            "flip_rot90": "many planes are parked in an airport near several buildings .",
+            "flip_rot180": "some planes are in an airport near some buildings .",
+            "flip_rot270": "many planes are in an airport near some buildings ."
+          }
+        },
+        "categories": {
+          "V1 Local": [
+            "rephrased",
+            "scene_lost",
+            "rephrased",
+            "scene_lost",
+            "rephrased",
+            "rephrased",
+            "rephrased"
+          ],
+          "V2 Initial": [
+            "rephrased",
+            "rephrased",
+            "identical",
+            "rephrased",
+            "scene_lost",
+            "scene_lost",
+            "rephrased"
+          ],
+          "V2 + D4": [
+            "identical",
+            "rephrased",
+            "rephrased",
+            "identical",
+            "rephrased",
+            "rephrased",
+            "identical"
+          ]
+        }
+      }
+    ],
+    "V2 Initial_rephrases_only": [
+      {
+        "image_id": "318",
+        "scene": "airport",
+        "references": [
+          "the tarmac and airport runways divide the field into several orderly arranged rounded rectangles  next to which is buildings and a road .",
+          "the tarmac and airport runways divide the field into several orderly arranged rounded rectangles  next to which is buildings and a road .",
+          "a brown ground divided by the grey runway .",
+          "we can see a simple termial building and an apron connceted with runways .",
+          "some building with a parking lot are near an airport with several runways ."
+        ],
+        "captions": {
+          "V1 Local": {
+            "rot0": "many buildings and some green trees are in an industrial area .",
+            "rot90": "many buildings and some green trees are in an industrial area .",
+            "rot180": "many buildings and some green trees are in an industrial area .",
+            "rot270": "many buildings and some green trees are in an industrial area .",
+            "flip_rot0": "many buildings and some green trees are in an industrial area .",
+            "flip_rot90": "many buildings and some green trees are in an industrial area .",
+            "flip_rot180": "many planes are in an airport near some buildings .",
+            "flip_rot270": "many green trees and some buildings are in two sides of a railway station ."
+          },
+          "V2 Initial": {
+            "rot0": "many planes are parked near a terminal in an airport .",
+            "rot90": "many planes are parked near a terminal in an airport .",
+            "rot180": "many planes are parked near a terminal in an airport .",
+            "rot270": "many planes are parked in an airport near a parking lot .",
+            "flip_rot0": "many planes are parked near a terminal in an airport .",
+            "flip_rot90": "many planes are parked near a terminal in an airport .",
+            "flip_rot180": "many planes are parked near a terminal in an airport .",
+            "flip_rot270": "many planes are parked near a terminal in an airport ."
+          },
+          "V2 + D4": {
+            "rot0": "many buildings are in an industrial area .",
+            "rot90": "many buildings are in an industrial area .",
+            "rot180": "many buildings and some green trees are in an industrial area .",
+            "rot270": "many planes are in an airport near some buildings .",
+            "flip_rot0": "many buildings and some green trees are in an industrial area .",
+            "flip_rot90": "many planes are in an airport near some buildings .",
+            "flip_rot180": "many buildings are in an industrial area .",
+            "flip_rot270": "some planes are in an airport near some buildings ."
+          }
+        },
+        "categories": {
+          "V1 Local": [
+            "identical",
+            "identical",
+            "identical",
+            "identical",
+            "identical",
+            "scene_found",
+            "both_miss"
+          ],
+          "V2 Initial": [
+            "identical",
+            "identical",
+            "rephrased",
+            "identical",
+            "identical",
+            "identical",
+            "identical"
+          ],
+          "V2 + D4": [
+            "identical",
+            "both_miss",
+            "scene_found",
+            "both_miss",
+            "scene_found",
+            "identical",
+            "scene_found"
+          ]
+        }
+      },
+      {
+        "image_id": "321",
+        "scene": "airport",
+        "references": [
+          "a ploygon terminal building is built between a square surrounded by roads and runways built in the field .",
+          "a ploygon terminal building is built between a square surrounded by roads and runways built in the field .",
+          "a square boarding gate next to the runway and some blocks .",
+          "a squared termial building sits beside an apron which is connceted to the runway .",
+          "three planes are near a white building in an airport with several runways ."
+        ],
+        "captions": {
+          "V1 Local": {
+            "rot0": "many planes are in an airport .",
+            "rot90": "many planes are in an airport .",
+            "rot180": "many planes are in an airport .",
+            "rot270": "many planes are in an airport .",
+            "flip_rot0": "many planes are in an airport .",
+            "flip_rot90": "many planes are in an airport .",
+            "flip_rot180": "many planes are in an airport .",
+            "flip_rot270": "many planes are in an airport ."
+          },
+          "V2 Initial": {
+            "rot0": "a white plane is between a road and a road .",
+            "rot90": "a white plane is in an airport .",
+            "rot180": "a white plane is near a terminal in an airport .",
+            "rot270": "a white plane is near a terminal in an airport .",
+            "flip_rot0": "a white plane is near a piece of ocean .",
+            "flip_rot90": "a white plane is near a terminal in an airport .",
+            "flip_rot180": "a white plane is near a terminal in an airport .",
+            "flip_rot270": "a white plane is near a terminal in an airport ."
+          },
+          "V2 + D4": {
+            "rot0": "a large number of trees were planted around the airport .",
+            "rot90": "a large number of trees were planted around the airport .",
+            "rot180": "the airport is very big and the water .",
+            "rot270": "a large number of trees were planted around the airport .",
+            "flip_rot0": "a large number of trees were planted around the airport .",
+            "flip_rot90": "some buildings are in an industrial area .",
+            "flip_rot180": "a piece of ocean is near yellow beach .",
+            "flip_rot270": "a large number of trees were planted around the white building ."
+          }
+        },
+        "categories": {
+          "V1 Local": [
+            "identical",
+            "identical",
+            "identical",
+            "identical",
+            "identical",
+            "identical",
+            "identical"
+          ],
+          "V2 Initial": [
+            "rephrased",
+            "rephrased",
+            "rephrased",
+            "rephrased",
+            "rephrased",
+            "rephrased",
+            "rephrased"
+          ],
+          "V2 + D4": [
+            "identical",
+            "rephrased",
+            "identical",
+            "identical",
+            "scene_lost",
+            "scene_lost",
+            "scene_lost"
+          ]
+        }
+      },
+      {
+        "image_id": "328",
+        "scene": "airport",
+        "references": [
+          "many planes are parked in an airport .",
+          "many planes are parked in an airport .",
+          "many planes are parked in an airport .",
+          "many planes are parked in an airport .",
+          "many planes are parked in an airport ."
+        ],
+        "captions": {
+          "V1 Local": {
+            "rot0": "many planes are parked in an airport near a parking lot .",
+            "rot90": "many planes are parked in an airport near a parking lot .",
+            "rot180": "many planes are parked in an airport near a parking lot .",
+            "rot270": "many planes are parked in an airport near a parking lot .",
+            "flip_rot0": "many planes are parked in an airport near a parking lot .",
+            "flip_rot90": "many planes are parked in an airport near a parking lot .",
+            "flip_rot180": "many planes are parked in an airport near a parking lot .",
+            "flip_rot270": "many planes are parked in an airport near a parking lot ."
+          },
+          "V2 Initial": {
+            "rot0": "a plane is parked on an airport .",
+            "rot90": "several planes are parked near a terminal in an airport .",
+            "rot180": "many planes are parked in an airport near a parking lot .",
+            "rot270": "many planes are parked in an airport .",
+            "flip_rot0": "many planes are parked in an airport near a parking lot .",
+            "flip_rot90": "several planes are parked near a terminal in an airport .",
+            "flip_rot180": "a plane is parked on an airport .",
+            "flip_rot270": "several planes are in an airport near a large parking lot ."
+          },
+          "V2 + D4": {
+            "rot0": "some planes are in an airport near some buildings .",
+            "rot90": "some buildings and bareland are in an industrial area .",
+            "rot180": "some planes are in an airport near some buildings .",
+            "rot270": "some buildings and green trees are in two sides of a railway station .",
+            "flip_rot0": "many planes are in an airport near some buildings .",
+            "flip_rot90": "some buildings and green trees are in two sides of a railway station .",
+            "flip_rot180": "some buildings and bareland are in an industrial area .",
+            "flip_rot270": "some buildings and green trees are in a medium residential area ."
+          }
+        },
+        "categories": {
+          "V1 Local": [
+            "identical",
+            "identical",
+            "identical",
+            "identical",
+            "identical",
+            "identical",
+            "identical"
+          ],
+          "V2 Initial": [
+            "rephrased",
+            "rephrased",
+            "rephrased",
+            "rephrased",
+            "rephrased",
+            "identical",
+            "rephrased"
+          ],
+          "V2 + D4": [
+            "scene_lost",
+            "identical",
+            "scene_lost",
+            "rephrased",
+            "scene_lost",
+            "scene_lost",
+            "scene_lost"
+          ]
+        }
+      },
+      {
+        "image_id": "339",
+        "scene": "airport",
+        "references": [
+          "some planes are parked in an airport .",
+          "some planes are parked in an airport .",
+          "some planes are parked in an airport .",
+          "some planes are parked in an airport .",
+          "some planes are parked in an airport ."
+        ],
+        "captions": {
+          "V1 Local": {
+            "rot0": "many planes are parked in an airport near a parking lot .",
+            "rot90": "many planes are parked in an airport near a parking lot .",
+            "rot180": "many planes are parked in an airport near a parking lot .",
+            "rot270": "many planes are parked in an airport near a parking lot .",
+            "flip_rot0": "many planes are parked in an airport near a parking lot .",
+            "flip_rot90": "many planes are parked in an airport near a parking lot .",
+            "flip_rot180": "many planes are parked in an airport near a parking lot .",
+            "flip_rot270": "many cars are parked in a parking lot near a building ."
+          },
+          "V2 Initial": {
+            "rot0": "many planes are parked in an airport .",
+            "rot90": "many planes are parked in an airport near a parking lot .",
+            "rot180": "many planes are parked in an airport .",
+            "rot270": "many planes are parked in an airport near a parking lot .",
+            "flip_rot0": "many planes are parked in an airport near a parking lot .",
+            "flip_rot90": "many planes are parked in an airport near a parking lot .",
+            "flip_rot180": "many planes are parked in an airport near a parking lot .",
+            "flip_rot270": "many planes are parked in an airport near a parking lot ."
+          },
+          "V2 + D4": {
+            "rot0": "many buildings are in two sides of a railway station .",
+            "rot90": "many buildings are in an industrial area .",
+            "rot180": "many buildings are in an industrial area .",
+            "rot270": "many buildings are in two sides of a railway station .",
+            "flip_rot0": "many buildings are in an industrial area .",
+            "flip_rot90": "many buildings are in an industrial area .",
+            "flip_rot180": "many buildings are in an industrial area .",
+            "flip_rot270": "many buildings are in two sides of a railway station ."
+          }
+        },
+        "categories": {
+          "V1 Local": [
+            "identical",
+            "identical",
+            "identical",
+            "identical",
+            "identical",
+            "identical",
+            "scene_lost"
+          ],
+          "V2 Initial": [
+            "rephrased",
+            "identical",
+            "rephrased",
+            "rephrased",
+            "rephrased",
+            "rephrased",
+            "rephrased"
+          ],
+          "V2 + D4": [
+            "both_miss",
+            "both_miss",
+            "identical",
+            "both_miss",
+            "both_miss",
+            "both_miss",
+            "identical"
+          ]
+        }
+      },
+      {
+        "image_id": "343",
+        "scene": "airport",
+        "references": [
+          "many cars and white planes in it .",
+          "the airport is surrounded by green land and green plants .",
+          "a plane is in an airport near a parking lot .",
+          "a plane is in an airport near a parking lot .",
+          "many cars and white planes in it ."
+        ],
+        "captions": {
+          "V1 Local": {
+            "rot0": "many planes are parked in an airport near a parking lot .",
+            "rot90": "many planes are parked in an airport near a parking lot .",
+            "rot180": "many planes are parked in an airport near a parking lot .",
+            "rot270": "many planes are parked in an airport near a parking lot .",
+            "flip_rot0": "many buildings and some green trees are in two sides of a railway station .",
+            "flip_rot90": "many green trees and some buildings are in two sides of a railway station .",
+            "flip_rot180": "many planes are parked in an airport near a parking lot .",
+            "flip_rot270": "many planes are parked in an airport near a parking lot ."
+          },
+          "V2 Initial": {
+            "rot0": "many planes are parked in an airport near a parking lot .",
+            "rot90": "many planes are parked in an airport .",
+            "rot180": "many planes are parked in an airport near a parking lot .",
+            "rot270": "many planes are parked in an airport near a parking lot .",
+            "flip_rot0": "many planes are parked in an airport near a parking lot .",
+            "flip_rot90": "many planes are parked in an airport .",
+            "flip_rot180": "many planes are parked in an airport near a parking lot .",
+            "flip_rot270": "many planes are parked in an airport ."
+          },
+          "V2 + D4": {
+            "rot0": "many planes are parked in an airport near several buildings .",
+            "rot90": "many planes are parked in an airport .",
+            "rot180": "many planes are in an airport near some buildings and green trees .",
+            "rot270": "many planes are in an airport near some buildings .",
+            "flip_rot0": "many planes are in an airport near some buildings and green trees .",
+            "flip_rot90": "many planes are parked in an airport .",
+            "flip_rot180": "many planes are parked in an airport near several buildings .",
+            "flip_rot270": "many planes are in an airport near some buildings ."
+          }
+        },
+        "categories": {
+          "V1 Local": [
+            "identical",
+            "identical",
+            "identical",
+            "scene_lost",
+            "scene_lost",
+            "identical",
+            "identical"
+          ],
+          "V2 Initial": [
+            "rephrased",
+            "identical",
+            "identical",
+            "identical",
+            "rephrased",
+            "identical",
+            "rephrased"
+          ],
+          "V2 + D4": [
+            "rephrased",
+            "rephrased",
+            "rephrased",
+            "rephrased",
+            "rephrased",
+            "identical",
+            "rephrased"
+          ]
+        }
+      }
+    ],
+    "V2 Initial_loses_scene": [
+      {
+        "image_id": "320",
+        "scene": "airport",
+        "references": [
+          "a parking apron with a plane parked on and connected to a runway is lying on the bareland  near which there are some square buildings .",
+          "a parking apron with a plane parked on and connected to a runway is lying on the bareland  near which there are some square buildings .",
+          "the airport is between a runway and the farming land .",
+          "there is a simple termial building with two termial besides the apron which is connected to the runway .",
+          "a plane is near some buildings and a runway in an airport ."
+        ],
+        "captions": {
+          "V1 Local": {
+            "rot0": "many planes are parked in an airport near a parking lot .",
+            "rot90": "many planes are parked in an airport near a parking lot .",
+            "rot180": "many planes are parked in an airport near a parking lot .",
+            "rot270": "many planes are parked in an airport near a parking lot .",
+            "flip_rot0": "many planes are parked in an airport near a parking lot .",
+            "flip_rot90": "many planes are in an airport near some buildings .",
+            "flip_rot180": "many planes are parked in an airport near a parking lot .",
+            "flip_rot270": "many planes are parked in an airport near a parking lot ."
+          },
+          "V2 Initial": {
+            "rot0": "a plane is parked on an airport .",
+            "rot90": "a plane is parked on an airport runway .",
+            "rot180": "a large number of trees were planted around the factory .",
+            "rot270": "a plane is parked on an airport .",
+            "flip_rot0": "a plane is parked on an airport .",
+            "flip_rot90": "a plane is parked on an airport .",
+            "flip_rot180": "a piece of ocean is near a yellow beach .",
+            "flip_rot270": "a large number of trees were planted around the factory ."
+          },
+          "V2 + D4": {
+            "rot0": "some planes are in an airport near some buildings .",
+            "rot90": "some buildings and bareland are in an industrial area .",
+            "rot180": "some buildings are in two sides of a railway station .",
+            "rot270": "some planes are in an airport near some buildings .",
+            "flip_rot0": "some planes are in an airport near some buildings .",
+            "flip_rot90": "some planes are in an airport near some buildings .",
+            "flip_rot180": "some planes are in an airport near some buildings .",
+            "flip_rot270": "some buildings and green trees are in two sides of a railway station ."
+          }
+        },
+        "categories": {
+          "V1 Local": [
+            "identical",
+            "identical",
+            "identical",
+            "identical",
+            "rephrased",
+            "identical",
+            "identical"
+          ],
+          "V2 Initial": [
+            "rephrased",
+            "scene_lost",
+            "identical",
+            "identical",
+            "identical",
+            "scene_lost",
+            "scene_lost"
+          ],
+          "V2 + D4": [
+            "scene_lost",
+            "scene_lost",
+            "identical",
+            "identical",
+            "identical",
+            "identical",
+            "scene_lost"
+          ]
+        }
+      },
+      {
+        "image_id": "324",
+        "scene": "airport",
+        "references": [
+          "many planes are parked in an airport .",
+          "many planes are parked in an airport .",
+          "many planes are parked in an airport .",
+          "many planes are parked in an airport .",
+          "many planes are parked in an airport ."
+        ],
+        "captions": {
+          "V1 Local": {
+            "rot0": "many planes are parked in an airport near a parking lot .",
+            "rot90": "many buildings and some green trees are in two sides of a railway station .",
+            "rot180": "many buildings and some green trees are in an industrial area .",
+            "rot270": "many buildings and some green trees are in two sides of a railway station .",
+            "flip_rot0": "many buildings and some green trees are in an industrial area .",
+            "flip_rot90": "many planes are in an airport near some buildings and green trees .",
+            "flip_rot180": "many buildings and some green trees are in an industrial area .",
+            "flip_rot270": "many planes are parked in an airport near a parking lot ."
+          },
+          "V2 Initial": {
+            "rot0": "many planes are parked near a terminal in an airport .",
+            "rot90": "many planes are parked in an airport near a parking lot .",
+            "rot180": "many planes are parked in an airport near a parking lot .",
+            "rot270": "many planes are in an airport near some buildings .",
+            "flip_rot0": "many planes are parked in an airport near a parking lot .",
+            "flip_rot90": "many planes are parked in an airport near a parking lot .",
+            "flip_rot180": "many buildings and bareland are in an industrial area .",
+            "flip_rot270": "many planes are parked near a terminal in an airport ."
+          },
+          "V2 + D4": {
+            "rot0": "many buildings are in two sides of a railway station .",
+            "rot90": "many buildings are in two sides of a railway station .",
+            "rot180": "many buildings are in two sides of a railway station .",
+            "rot270": "many buildings are in two sides of a railway station .",
+            "flip_rot0": "many buildings are in two sides of a railway station .",
+            "flip_rot90": "many buildings are in two sides of a railway station .",
+            "flip_rot180": "many buildings are in an industrial area .",
+            "flip_rot270": "many buildings are in two sides of a railway station ."
+          }
+        },
+        "categories": {
+          "V1 Local": [
+            "scene_lost",
+            "scene_lost",
+            "scene_lost",
+            "scene_lost",
+            "rephrased",
+            "scene_lost",
+            "identical"
+          ],
+          "V2 Initial": [
+            "rephrased",
+            "rephrased",
+            "rephrased",
+            "rephrased",
+            "rephrased",
+            "scene_lost",
+            "identical"
+          ],
+          "V2 + D4": [
+            "identical",
+            "identical",
+            "identical",
+            "identical",
+            "identical",
+            "both_miss",
+            "identical"
+          ]
+        }
+      },
+      {
+        "image_id": "326",
+        "scene": "airport",
+        "references": [
+          "a airport with many buildings beside in it .",
+          "the airport is surrounded by green land and brown plants .",
+          "a plane is in an airport .",
+          "a plane is in an airport .",
+          "a airport with many buildings beside in it ."
+        ],
+        "captions": {
+          "V1 Local": {
+            "rot0": "many buildings and some green trees are in two sides of a railway station .",
+            "rot90": "a large number of trees were planted around the building .",
+            "rot180": "many buildings and some green trees are in two sides of a railway station .",
+            "rot270": "a large number of cars parked near the airport plains .",
+            "flip_rot0": "a large number of cars parked near the airport plains .",
+            "flip_rot90": "a playground is surrounded by many green trees and buildings .",
+            "flip_rot180": "many buildings and some green trees are in an industrial area .",
+            "flip_rot270": "a large number of cars parked near the airport plains ."
+          },
+          "V2 Initial": {
+            "rot0": "many planes are parked in an airport near a parking lot .",
+            "rot90": "many planes are parked in an airport near a parking lot .",
+            "rot180": "many planes are parked in an airport .",
+            "rot270": "many planes are parked in an airport .",
+            "flip_rot0": "many planes are parked in an airport .",
+            "flip_rot90": "many buildings and some green trees are around a playground .",
+            "flip_rot180": "many pieces of farmlands are together .",
+            "flip_rot270": "many planes are parked in an airport near a parking lot ."
+          },
+          "V2 + D4": {
+            "rot0": "many buildings and green trees are in two sides of a railway station .",
+            "rot90": "many planes are in an airport near some buildings .",
+            "rot180": "many planes are in an airport near some buildings and green trees .",
+            "rot270": "many planes are in an airport near some buildings and green trees .",
+            "flip_rot0": "many buildings and green trees are in two sides of a railway station .",
+            "flip_rot90": "many planes are in an airport near some buildings and green trees .",
+            "flip_rot180": "many planes are in an airport near some buildings and green trees .",
+            "flip_rot270": "many planes are in an airport near some buildings ."
+          }
+        },
+        "categories": {
+          "V1 Local": [
+            "both_miss",
+            "identical",
+            "scene_found",
+            "scene_found",
+            "both_miss",
+            "both_miss",
+            "scene_found"
+          ],
+          "V2 Initial": [
+            "identical",
+            "rephrased",
+            "rephrased",
+            "rephrased",
+            "scene_lost",
+            "scene_lost",
+            "identical"
+          ],
+          "V2 + D4": [
+            "scene_found",
+            "scene_found",
+            "scene_found",
+            "identical",
+            "scene_found",
+            "scene_found",
+            "scene_found"
+          ]
+        }
+      },
+      {
+        "image_id": "334",
+        "scene": "airport",
+        "references": [
+          "pieces of uniform fields .",
+          "wide variety of equipment at the airport .",
+          "an empty airport is near some green trees and several buildings .",
+          "an empty airport is near some green trees and several buildings .",
+          "pieces of uniform fields ."
+        ],
+        "captions": {
+          "V1 Local": {
+            "rot0": "many buildings and some green trees are in two sides of a railway station .",
+            "rot90": "many planes are parked in an airport near a parking lot .",
+            "rot180": "a playground is surrounded by many buildings and some green trees .",
+            "rot270": "a playground is surrounded by many green trees and buildings .",
+            "flip_rot0": "many buildings and some green trees are in two sides of a railway station .",
+            "flip_rot90": "many buildings and some green trees are in two sides of a railway station .",
+            "flip_rot180": "many buildings and some green trees are in two sides of a railway station .",
+            "flip_rot270": "a playground is surrounded by many buildings and some green trees ."
+          },
+          "V2 Initial": {
+            "rot0": "many planes are parked near a terminal in an airport .",
+            "rot90": "many buildings and bareland are in an industrial area .",
+            "rot180": "many buildings and bareland are in two sides of a railway station .",
+            "rot270": "many buildings and bareland are in an industrial area .",
+            "flip_rot0": "many planes are parked near a terminal in an airport .",
+            "flip_rot90": "many planes are parked in an airport .",
+            "flip_rot180": "many buildings and bareland are in two sides of a railway station .",
+            "flip_rot270": "many planes are parked in an airport near a parking lot ."
+          },
+          "V2 + D4": {
+            "rot0": "many buildings and some green trees are in two sides of a railway station .",
+            "rot90": "a large number of trees were planted around the house .",
+            "rot180": "a playground is surrounded by many buildings and green trees .",
+            "rot270": "many buildings are in two sides of a railway station .",
+            "flip_rot0": "a playground is surrounded by many buildings and green trees .",
+            "flip_rot90": "many buildings are in two sides of a railway station .",
+            "flip_rot180": "many buildings are in an industrial area .",
+            "flip_rot270": "a large number of trees were planted around the house ."
+          }
+        },
+        "categories": {
+          "V1 Local": [
+            "scene_found",
+            "both_miss",
+            "both_miss",
+            "identical",
+            "identical",
+            "identical",
+            "both_miss"
+          ],
+          "V2 Initial": [
+            "scene_lost",
+            "scene_lost",
+            "scene_lost",
+            "identical",
+            "rephrased",
+            "scene_lost",
+            "rephrased"
+          ],
+          "V2 + D4": [
+            "both_miss",
+            "both_miss",
+            "both_miss",
+            "both_miss",
+            "both_miss",
+            "both_miss",
+            "both_miss"
+          ]
+        }
+      },
+      {
+        "image_id": "336",
+        "scene": "airport",
+        "references": [
+          "there are several planes at the airport .",
+          "the airport construction very much .",
+          "some planes are parked near buildings in an airport .",
+          "some planes are parked near buildings in an airport .",
+          "there are several planes at the airport ."
+        ],
+        "captions": {
+          "V1 Local": {
+            "rot0": "a large playground is surrounded by many buildings .",
+            "rot90": "a large number of trees were planted around the airport .",
+            "rot180": "a large number of cars parked near the airport plains .",
+            "rot270": "a large number of trees were planted around the airport .",
+            "flip_rot0": "a large playground is surrounded by many buildings .",
+            "flip_rot90": "a large number of cars parked near the airport plains .",
+            "flip_rot180": "a large number of cars parked near the airport plains .",
+            "flip_rot270": "a large number of trees were planted around the airport ."
+          },
+          "V2 Initial": {
+            "rot0": "many planes are parked in an airport .",
+            "rot90": "many green trees are around a circle square .",
+            "rot180": "a plane is parked on an airport .",
+            "rot270": "many planes are parked in an airport .",
+            "flip_rot0": "many planes are parked in an airport .",
+            "flip_rot90": "many planes are parked in an airport .",
+            "flip_rot180": "many pieces of farmlands are together .",
+            "flip_rot270": "many green trees are around a circle square ."
+          },
+          "V2 + D4": {
+            "rot0": "many buildings and some green trees are in two sides of a railway station .",
+            "rot90": "many buildings are in two sides of a railway station .",
+            "rot180": "many buildings are in two sides of a railway station .",
+            "rot270": "many buildings and some green trees are in two sides of a railway station .",
+            "flip_rot0": "many buildings are in two sides of a railway station .",
+            "flip_rot90": "many buildings and some green trees are in two sides of a railway station .",
+            "flip_rot180": "many buildings are in two sides of a railway station .",
+            "flip_rot270": "many buildings are in two sides of a railway station ."
+          }
+        },
+        "categories": {
+          "V1 Local": [
+            "scene_found",
+            "scene_found",
+            "scene_found",
+            "identical",
+            "scene_found",
+            "scene_found",
+            "scene_found"
+          ],
+          "V2 Initial": [
+            "scene_lost",
+            "rephrased",
+            "identical",
+            "identical",
+            "identical",
+            "scene_lost",
+            "scene_lost"
+          ],
+          "V2 + D4": [
+            "both_miss",
+            "both_miss",
+            "identical",
+            "both_miss",
+            "identical",
+            "both_miss",
+            "both_miss"
+          ]
+        }
+      }
+    ],
+    "V2 + D4_rephrases_only": [
+      {
+        "image_id": "341",
+        "scene": "airport",
+        "references": [
+          "many buildings with white roof in the middle .",
+          "the airport is surrounded by green land .",
+          "some planes are parked in an airport .",
+          "some planes are parked in an airport .",
+          "many buildings with white roof in the middle ."
+        ],
+        "captions": {
+          "V1 Local": {
+            "rot0": "many planes are parked in an airport near a parking lot .",
+            "rot90": "many planes are parked in an airport near a parking lot .",
+            "rot180": "many planes are parked in an airport near a parking lot .",
+            "rot270": "many planes are parked in an airport near a parking lot .",
+            "flip_rot0": "many planes are parked in an airport near a parking lot .",
+            "flip_rot90": "many planes are parked in an airport near a parking lot .",
+            "flip_rot180": "many planes are parked in an airport near a parking lot .",
+            "flip_rot270": "many planes are parked in an airport near a parking lot ."
+          },
+          "V2 Initial": {
+            "rot0": "many planes are parked in an airport .",
+            "rot90": "many cars are parked in a parking lot .",
+            "rot180": "many planes are parked in an airport .",
+            "rot270": "many planes are parked in an airport .",
+            "flip_rot0": "many planes are parked in an airport .",
+            "flip_rot90": "many planes are parked in an airport .",
+            "flip_rot180": "many planes are parked in an airport .",
+            "flip_rot270": "many cars are parked in a parking lot ."
+          },
+          "V2 + D4": {
+            "rot0": "many planes are parked in an airport .",
+            "rot90": "some planes are parked in an airport .",
+            "rot180": "many planes are parked in an airport .",
+            "rot270": "some planes are parked in an airport .",
+            "flip_rot0": "some planes are parked in an airport .",
+            "flip_rot90": "some planes are parked in an airport .",
+            "flip_rot180": "many planes are parked in an airport .",
+            "flip_rot270": "some planes are parked in an airport ."
+          }
+        },
+        "categories": {
+          "V1 Local": [
+            "identical",
+            "identical",
+            "identical",
+            "identical",
+            "identical",
+            "identical",
+            "identical"
+          ],
+          "V2 Initial": [
+            "scene_lost",
+            "identical",
+            "identical",
+            "identical",
+            "identical",
+            "identical",
+            "scene_lost"
+          ],
+          "V2 + D4": [
+            "rephrased",
+            "identical",
+            "rephrased",
+            "rephrased",
+            "rephrased",
+            "identical",
+            "rephrased"
+          ]
+        }
+      },
+      {
+        "image_id": "342",
+        "scene": "airport",
+        "references": [
+          "the airport with green grass and black runway .",
+          "there are a row of trees next to the airport .",
+          "several planes are parked near some green trees and runway .",
+          "several planes are parked near some green trees and runway .",
+          "the airport with green grass and black runway ."
+        ],
+        "captions": {
+          "V1 Local": {
+            "rot0": "some green trees and several buildings are near a viaduct .",
+            "rot90": "a playground is surrounded by many green trees and buildings .",
+            "rot180": "some buildings and green trees are in a medium residential area .",
+            "rot270": "some green trees and buildings are near a viaduct .",
+            "flip_rot0": "a playground is surrounded by some green trees and many buildings .",
+            "flip_rot90": "a playground is surrounded by some green trees and many buildings .",
+            "flip_rot180": "some green trees and several buildings are near a viaduct .",
+            "flip_rot270": "some buildings and green trees are in a medium residential area ."
+          },
+          "V2 Initial": {
+            "rot0": "many green trees and several buildings are around a playground .",
+            "rot90": "many green trees and several buildings are around a playground .",
+            "rot180": "many pieces of farmlands are together .",
+            "rot270": "many pieces of farmlands are together .",
+            "flip_rot0": "many green trees and several buildings are around a playground .",
+            "flip_rot90": "many planes are parked in an airport .",
+            "flip_rot180": "many pieces of farmlands are together .",
+            "flip_rot270": "many pieces of farmlands are together ."
+          },
+          "V2 + D4": {
+            "rot0": "some planes are in an airport near some buildings and green trees .",
+            "rot90": "some planes are in an airport near some buildings and green trees .",
+            "rot180": "many planes are in an airport near some buildings and green trees .",
+            "rot270": "some planes are in an airport near some buildings and green trees .",
+            "flip_rot0": "some planes are in an airport near some buildings and green trees .",
+            "flip_rot90": "some planes are in an airport near some buildings and green trees .",
+            "flip_rot180": "some planes are in an airport near some buildings and green trees .",
+            "flip_rot270": "some planes are in an airport near some buildings and green trees ."
+          }
+        },
+        "categories": {
+          "V1 Local": [
+            "both_miss",
+            "both_miss",
+            "both_miss",
+            "both_miss",
+            "both_miss",
+            "identical",
+            "both_miss"
+          ],
+          "V2 Initial": [
+            "identical",
+            "both_miss",
+            "both_miss",
+            "identical",
+            "scene_found",
+            "both_miss",
+            "both_miss"
+          ],
+          "V2 + D4": [
+            "identical",
+            "rephrased",
+            "identical",
+            "identical",
+            "identical",
+            "identical",
+            "identical"
+          ]
+        }
+      },
+      {
+        "image_id": "343",
+        "scene": "airport",
+        "references": [
+          "many cars and white planes in it .",
+          "the airport is surrounded by green land and green plants .",
+          "a plane is in an airport near a parking lot .",
+          "a plane is in an airport near a parking lot .",
+          "many cars and white planes in it ."
+        ],
+        "captions": {
+          "V1 Local": {
+            "rot0": "many planes are parked in an airport near a parking lot .",
+            "rot90": "many planes are parked in an airport near a parking lot .",
+            "rot180": "many planes are parked in an airport near a parking lot .",
+            "rot270": "many planes are parked in an airport near a parking lot .",
+            "flip_rot0": "many buildings and some green trees are in two sides of a railway station .",
+            "flip_rot90": "many green trees and some buildings are in two sides of a railway station .",
+            "flip_rot180": "many planes are parked in an airport near a parking lot .",
+            "flip_rot270": "many planes are parked in an airport near a parking lot ."
+          },
+          "V2 Initial": {
+            "rot0": "many planes are parked in an airport near a parking lot .",
+            "rot90": "many planes are parked in an airport .",
+            "rot180": "many planes are parked in an airport near a parking lot .",
+            "rot270": "many planes are parked in an airport near a parking lot .",
+            "flip_rot0": "many planes are parked in an airport near a parking lot .",
+            "flip_rot90": "many planes are parked in an airport .",
+            "flip_rot180": "many planes are parked in an airport near a parking lot .",
+            "flip_rot270": "many planes are parked in an airport ."
+          },
+          "V2 + D4": {
+            "rot0": "many planes are parked in an airport near several buildings .",
+            "rot90": "many planes are parked in an airport .",
+            "rot180": "many planes are in an airport near some buildings and green trees .",
+            "rot270": "many planes are in an airport near some buildings .",
+            "flip_rot0": "many planes are in an airport near some buildings and green trees .",
+            "flip_rot90": "many planes are parked in an airport .",
+            "flip_rot180": "many planes are parked in an airport near several buildings .",
+            "flip_rot270": "many planes are in an airport near some buildings ."
+          }
+        },
+        "categories": {
+          "V1 Local": [
+            "identical",
+            "identical",
+            "identical",
+            "scene_lost",
+            "scene_lost",
+            "identical",
+            "identical"
+          ],
+          "V2 Initial": [
+            "rephrased",
+            "identical",
+            "identical",
+            "identical",
+            "rephrased",
+            "identical",
+            "rephrased"
+          ],
+          "V2 + D4": [
+            "rephrased",
+            "rephrased",
+            "rephrased",
+            "rephrased",
+            "rephrased",
+            "identical",
+            "rephrased"
+          ]
+        }
+      },
+      {
+        "image_id": "344",
+        "scene": "airport",
+        "references": [
+          "the airport has a dense crowd .",
+          "the plane in a large flat on the runway .",
+          "some planes are parked near a building with a parking lot .",
+          "some planes are parked near a building with a parking lot .",
+          "the airport has a dense crowd ."
+        ],
+        "captions": {
+          "V1 Local": {
+            "rot0": "many planes are parked in an airport near a parking lot .",
+            "rot90": "many planes are parked in an airport near a parking lot .",
+            "rot180": "many planes are parked in an airport near a parking lot .",
+            "rot270": "many planes are parked in an airport near a parking lot .",
+            "flip_rot0": "many planes are parked in an airport near a parking lot .",
+            "flip_rot90": "many planes are parked in an airport near a parking lot .",
+            "flip_rot180": "many planes are parked in an airport near a parking lot .",
+            "flip_rot270": "many planes are parked in an airport near a parking lot ."
+          },
+          "V2 Initial": {
+            "rot0": "many planes are parked near a terminal in an airport .",
+            "rot90": "many planes are parked in an airport .",
+            "rot180": "many planes are parked in an airport .",
+            "rot270": "many planes are parked in an airport .",
+            "flip_rot0": "many planes are parked in an airport .",
+            "flip_rot90": "many planes are parked in an airport .",
+            "flip_rot180": "many planes are parked in an airport near a parking lot .",
+            "flip_rot270": "many planes are parked in an airport ."
+          },
+          "V2 + D4": {
+            "rot0": "some planes are parked in an airport .",
+            "rot90": "many planes are parked in an airport near several buildings .",
+            "rot180": "many planes are parked in an airport .",
+            "rot270": "many planes are parked in an airport .",
+            "flip_rot0": "some planes are in an airport near some buildings .",
+            "flip_rot90": "some planes are in an airport near some buildings .",
+            "flip_rot180": "some planes are parked in an airport .",
+            "flip_rot270": "many planes are parked in an airport ."
+          }
+        },
+        "categories": {
+          "V1 Local": [
+            "identical",
+            "identical",
+            "identical",
+            "identical",
+            "identical",
+            "identical",
+            "identical"
+          ],
+          "V2 Initial": [
+            "rephrased",
+            "rephrased",
+            "rephrased",
+            "rephrased",
+            "rephrased",
+            "rephrased",
+            "rephrased"
+          ],
+          "V2 + D4": [
+            "rephrased",
+            "rephrased",
+            "rephrased",
+            "rephrased",
+            "rephrased",
+            "identical",
+            "rephrased"
+          ]
+        }
+      },
+      {
+        "image_id": "346",
+        "scene": "airport",
+        "references": [
+          "around the airport traffic is very convenient .",
+          "there is a village not far from the airport .",
+          "the edge of tarmac to dock with the plan .",
+          "there are two take-off and landing runway .",
+          "several planes are near a building with parking lots and runways ."
+        ],
+        "captions": {
+          "V1 Local": {
+            "rot0": "many planes are in an airport near some buildings and green trees .",
+            "rot90": "a large number of cars parked near the airport plains .",
+            "rot180": "many buildings and some green trees are in two sides of a railway station .",
+            "rot270": "many planes are parked in an airport near a parking lot .",
+            "flip_rot0": "many buildings and some green trees are in two sides of a railway station .",
+            "flip_rot90": "a large number of cars parked near the airport plains .",
+            "flip_rot180": "a large number of cars parked near the airport plains .",
+            "flip_rot270": "a large number of cars parked near the airport plains ."
+          },
+          "V2 Initial": {
+            "rot0": "many planes are parked in an airport .",
+            "rot90": "many planes are parked in an airport near a parking lot .",
+            "rot180": "many planes are parked in an airport near a parking lot .",
+            "rot270": "many planes are parked in an airport .",
+            "flip_rot0": "many planes are parked in an airport near a parking lot .",
+            "flip_rot90": "many buildings and some green trees are around a playground .",
+            "flip_rot180": "many pieces of farmlands are together .",
+            "flip_rot270": "many planes are parked in an airport near a parking lot ."
+          },
+          "V2 + D4": {
+            "rot0": "many planes are in an airport near some buildings .",
+            "rot90": "many planes are in an airport near some buildings .",
+            "rot180": "many planes are parked in an airport near several buildings .",
+            "rot270": "many planes are parked in an airport .",
+            "flip_rot0": "many planes are in an airport near some buildings .",
+            "flip_rot90": "many planes are parked in an airport near several buildings .",
+            "flip_rot180": "some planes are in an airport near some buildings .",
+            "flip_rot270": "many planes are in an airport near some buildings ."
+          }
+        },
+        "categories": {
+          "V1 Local": [
+            "rephrased",
+            "scene_lost",
+            "rephrased",
+            "scene_lost",
+            "rephrased",
+            "rephrased",
+            "rephrased"
+          ],
+          "V2 Initial": [
+            "rephrased",
+            "rephrased",
+            "identical",
+            "rephrased",
+            "scene_lost",
+            "scene_lost",
+            "rephrased"
+          ],
+          "V2 + D4": [
+            "identical",
+            "rephrased",
+            "rephrased",
+            "identical",
+            "rephrased",
+            "rephrased",
+            "identical"
+          ]
+        }
+      }
+    ],
+    "V2 + D4_loses_scene": [
+      {
+        "image_id": "320",
+        "scene": "airport",
+        "references": [
+          "a parking apron with a plane parked on and connected to a runway is lying on the bareland  near which there are some square buildings .",
+          "a parking apron with a plane parked on and connected to a runway is lying on the bareland  near which there are some square buildings .",
+          "the airport is between a runway and the farming land .",
+          "there is a simple termial building with two termial besides the apron which is connected to the runway .",
+          "a plane is near some buildings and a runway in an airport ."
+        ],
+        "captions": {
+          "V1 Local": {
+            "rot0": "many planes are parked in an airport near a parking lot .",
+            "rot90": "many planes are parked in an airport near a parking lot .",
+            "rot180": "many planes are parked in an airport near a parking lot .",
+            "rot270": "many planes are parked in an airport near a parking lot .",
+            "flip_rot0": "many planes are parked in an airport near a parking lot .",
+            "flip_rot90": "many planes are in an airport near some buildings .",
+            "flip_rot180": "many planes are parked in an airport near a parking lot .",
+            "flip_rot270": "many planes are parked in an airport near a parking lot ."
+          },
+          "V2 Initial": {
+            "rot0": "a plane is parked on an airport .",
+            "rot90": "a plane is parked on an airport runway .",
+            "rot180": "a large number of trees were planted around the factory .",
+            "rot270": "a plane is parked on an airport .",
+            "flip_rot0": "a plane is parked on an airport .",
+            "flip_rot90": "a plane is parked on an airport .",
+            "flip_rot180": "a piece of ocean is near a yellow beach .",
+            "flip_rot270": "a large number of trees were planted around the factory ."
+          },
+          "V2 + D4": {
+            "rot0": "some planes are in an airport near some buildings .",
+            "rot90": "some buildings and bareland are in an industrial area .",
+            "rot180": "some buildings are in two sides of a railway station .",
+            "rot270": "some planes are in an airport near some buildings .",
+            "flip_rot0": "some planes are in an airport near some buildings .",
+            "flip_rot90": "some planes are in an airport near some buildings .",
+            "flip_rot180": "some planes are in an airport near some buildings .",
+            "flip_rot270": "some buildings and green trees are in two sides of a railway station ."
+          }
+        },
+        "categories": {
+          "V1 Local": [
+            "identical",
+            "identical",
+            "identical",
+            "identical",
+            "rephrased",
+            "identical",
+            "identical"
+          ],
+          "V2 Initial": [
+            "rephrased",
+            "scene_lost",
+            "identical",
+            "identical",
+            "identical",
+            "scene_lost",
+            "scene_lost"
+          ],
+          "V2 + D4": [
+            "scene_lost",
+            "scene_lost",
+            "identical",
+            "identical",
+            "identical",
+            "identical",
+            "scene_lost"
+          ]
+        }
+      },
+      {
+        "image_id": "321",
+        "scene": "airport",
+        "references": [
+          "a ploygon terminal building is built between a square surrounded by roads and runways built in the field .",
+          "a ploygon terminal building is built between a square surrounded by roads and runways built in the field .",
+          "a square boarding gate next to the runway and some blocks .",
+          "a squared termial building sits beside an apron which is connceted to the runway .",
+          "three planes are near a white building in an airport with several runways ."
+        ],
+        "captions": {
+          "V1 Local": {
+            "rot0": "many planes are in an airport .",
+            "rot90": "many planes are in an airport .",
+            "rot180": "many planes are in an airport .",
+            "rot270": "many planes are in an airport .",
+            "flip_rot0": "many planes are in an airport .",
+            "flip_rot90": "many planes are in an airport .",
+            "flip_rot180": "many planes are in an airport .",
+            "flip_rot270": "many planes are in an airport ."
+          },
+          "V2 Initial": {
+            "rot0": "a white plane is between a road and a road .",
+            "rot90": "a white plane is in an airport .",
+            "rot180": "a white plane is near a terminal in an airport .",
+            "rot270": "a white plane is near a terminal in an airport .",
+            "flip_rot0": "a white plane is near a piece of ocean .",
+            "flip_rot90": "a white plane is near a terminal in an airport .",
+            "flip_rot180": "a white plane is near a terminal in an airport .",
+            "flip_rot270": "a white plane is near a terminal in an airport ."
+          },
+          "V2 + D4": {
+            "rot0": "a large number of trees were planted around the airport .",
+            "rot90": "a large number of trees were planted around the airport .",
+            "rot180": "the airport is very big and the water .",
+            "rot270": "a large number of trees were planted around the airport .",
+            "flip_rot0": "a large number of trees were planted around the airport .",
+            "flip_rot90": "some buildings are in an industrial area .",
+            "flip_rot180": "a piece of ocean is near yellow beach .",
+            "flip_rot270": "a large number of trees were planted around the white building ."
+          }
+        },
+        "categories": {
+          "V1 Local": [
+            "identical",
+            "identical",
+            "identical",
+            "identical",
+            "identical",
+            "identical",
+            "identical"
+          ],
+          "V2 Initial": [
+            "rephrased",
+            "rephrased",
+            "rephrased",
+            "rephrased",
+            "rephrased",
+            "rephrased",
+            "rephrased"
+          ],
+          "V2 + D4": [
+            "identical",
+            "rephrased",
+            "identical",
+            "identical",
+            "scene_lost",
+            "scene_lost",
+            "scene_lost"
+          ]
+        }
+      },
+      {
+        "image_id": "328",
+        "scene": "airport",
+        "references": [
+          "many planes are parked in an airport .",
+          "many planes are parked in an airport .",
+          "many planes are parked in an airport .",
+          "many planes are parked in an airport .",
+          "many planes are parked in an airport ."
+        ],
+        "captions": {
+          "V1 Local": {
+            "rot0": "many planes are parked in an airport near a parking lot .",
+            "rot90": "many planes are parked in an airport near a parking lot .",
+            "rot180": "many planes are parked in an airport near a parking lot .",
+            "rot270": "many planes are parked in an airport near a parking lot .",
+            "flip_rot0": "many planes are parked in an airport near a parking lot .",
+            "flip_rot90": "many planes are parked in an airport near a parking lot .",
+            "flip_rot180": "many planes are parked in an airport near a parking lot .",
+            "flip_rot270": "many planes are parked in an airport near a parking lot ."
+          },
+          "V2 Initial": {
+            "rot0": "a plane is parked on an airport .",
+            "rot90": "several planes are parked near a terminal in an airport .",
+            "rot180": "many planes are parked in an airport near a parking lot .",
+            "rot270": "many planes are parked in an airport .",
+            "flip_rot0": "many planes are parked in an airport near a parking lot .",
+            "flip_rot90": "several planes are parked near a terminal in an airport .",
+            "flip_rot180": "a plane is parked on an airport .",
+            "flip_rot270": "several planes are in an airport near a large parking lot ."
+          },
+          "V2 + D4": {
+            "rot0": "some planes are in an airport near some buildings .",
+            "rot90": "some buildings and bareland are in an industrial area .",
+            "rot180": "some planes are in an airport near some buildings .",
+            "rot270": "some buildings and green trees are in two sides of a railway station .",
+            "flip_rot0": "many planes are in an airport near some buildings .",
+            "flip_rot90": "some buildings and green trees are in two sides of a railway station .",
+            "flip_rot180": "some buildings and bareland are in an industrial area .",
+            "flip_rot270": "some buildings and green trees are in a medium residential area ."
+          }
+        },
+        "categories": {
+          "V1 Local": [
+            "identical",
+            "identical",
+            "identical",
+            "identical",
+            "identical",
+            "identical",
+            "identical"
+          ],
+          "V2 Initial": [
+            "rephrased",
+            "rephrased",
+            "rephrased",
+            "rephrased",
+            "rephrased",
+            "identical",
+            "rephrased"
+          ],
+          "V2 + D4": [
+            "scene_lost",
+            "identical",
+            "scene_lost",
+            "rephrased",
+            "scene_lost",
+            "scene_lost",
+            "scene_lost"
+          ]
+        }
+      },
+      {
+        "image_id": "329",
+        "scene": "airport",
+        "references": [
+          "many planes are parked in an airport .",
+          "many planes are parked in an airport .",
+          "many planes are parked in an airport .",
+          "many planes are parked in an airport .",
+          "many planes are parked in an airport ."
+        ],
+        "captions": {
+          "V1 Local": {
+            "rot0": "a white plane is on an airport .",
+            "rot90": "a white plane is on an airport .",
+            "rot180": "a white plane is on an airport .",
+            "rot270": "a white plane is on an airport .",
+            "flip_rot0": "a white plane is on an airport .",
+            "flip_rot90": "a white plane is on an airport .",
+            "flip_rot180": "a white plane is on an airport .",
+            "flip_rot270": "a white plane is on an airport ."
+          },
+          "V2 Initial": {
+            "rot0": "a piece of ocean is near a yellow beach .",
+            "rot90": "a piece of ocean is near a yellow beach .",
+            "rot180": "a piece of ocean is near a yellow beach .",
+            "rot270": "a piece of ocean is near a yellow beach .",
+            "flip_rot0": "a piece of ocean is near a yellow beach .",
+            "flip_rot90": "a piece of ocean is near a yellow beach .",
+            "flip_rot180": "a piece of ocean is near a yellow beach .",
+            "flip_rot270": "a piece of ocean is near a yellow beach ."
+          },
+          "V2 + D4": {
+            "rot0": "some planes are in an airport near some buildings .",
+            "rot90": "some planes are in an airport near some buildings .",
+            "rot180": "it is a piece of bareland .",
+            "rot270": "some planes are in an airport near some buildings .",
+            "flip_rot0": "it is a piece of irregular khaki mountain .",
+            "flip_rot90": "some planes are in an airport near some buildings .",
+            "flip_rot180": "some planes are in an airport near some buildings .",
+            "flip_rot270": "some planes are in an airport near some buildings ."
+          }
+        },
+        "categories": {
+          "V1 Local": [
+            "identical",
+            "identical",
+            "identical",
+            "identical",
+            "identical",
+            "identical",
+            "identical"
+          ],
+          "V2 Initial": [
+            "identical",
+            "identical",
+            "identical",
+            "identical",
+            "identical",
+            "identical",
+            "identical"
+          ],
+          "V2 + D4": [
+            "identical",
+            "scene_lost",
+            "identical",
+            "scene_lost",
+            "identical",
+            "identical",
+            "identical"
+          ]
+        }
+      },
+      {
+        "image_id": "337",
+        "scene": "airport",
+        "references": [
+          "there are many planes on airfields .",
+          "the airport highway is outside .",
+          "many planes are parked in an airport near a parking lot .",
+          "many planes are parked in an airport near a parking lot .",
+          "there are many planes on airfields ."
+        ],
+        "captions": {
+          "V1 Local": {
+            "rot0": "many buildings and some green trees are in a dense residential area .",
+            "rot90": "many buildings and some green trees are in a dense residential area .",
+            "rot180": "many buildings and some green trees are in a dense residential area .",
+            "rot270": "many buildings and some green trees are in a dense residential area .",
+            "flip_rot0": "many buildings and some green trees are in a dense residential area .",
+            "flip_rot90": "many buildings and some green trees are in a dense residential area .",
+            "flip_rot180": "many buildings and some green trees are in a dense residential area .",
+            "flip_rot270": "many buildings and some green trees are in a dense residential area ."
+          },
+          "V2 Initial": {
+            "rot0": "many buildings and some green trees are in an industrial area .",
+            "rot90": "many planes are parked in an airport near a parking lot .",
+            "rot180": "many planes are parked in an airport near a parking lot .",
+            "rot270": "many planes are parked in an airport near a parking lot .",
+            "flip_rot0": "many planes are parked near a terminal in an airport .",
+            "flip_rot90": "many storage tanks are near a river .",
+            "flip_rot180": "many planes are parked in an airport near a parking lot .",
+            "flip_rot270": "many planes are parked in an airport near a parking lot ."
+          },
+          "V2 + D4": {
+            "rot0": "many planes are in an airport near some buildings .",
+            "rot90": "many buildings and some green trees are in an industrial area .",
+            "rot180": "many buildings and some green trees are in an industrial area .",
+            "rot270": "many planes are in an airport near some buildings .",
+            "flip_rot0": "many buildings and some green trees are in an industrial area .",
+            "flip_rot90": "many buildings and some green trees are in an industrial area .",
+            "flip_rot180": "many buildings and some green trees are in an industrial area .",
+            "flip_rot270": "many buildings and some green trees are in an industrial area ."
+          }
+        },
+        "categories": {
+          "V1 Local": [
+            "identical",
+            "identical",
+            "identical",
+            "identical",
+            "identical",
+            "identical",
+            "identical"
+          ],
+          "V2 Initial": [
+            "scene_found",
+            "scene_found",
+            "scene_found",
+            "scene_found",
+            "both_miss",
+            "scene_found",
+            "scene_found"
+          ],
+          "V2 + D4": [
+            "scene_lost",
+            "scene_lost",
+            "identical",
+            "scene_lost",
+            "scene_lost",
+            "scene_lost",
+            "scene_lost"
+          ]
+        }
+      }
+    ]
+  }
+}

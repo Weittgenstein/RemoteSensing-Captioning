@@ -1,0 +1,247 @@
+[
+  {
+    "name": "val_beam1_lp0_tta-none",
+    "checkpoint": "runs/v2_initial/v2_initial_best_ep7.pt",
+    "checkpoint_epoch": 7,
+    "beam_size": 1,
+    "length_penalty": 0.0,
+    "tta": "none",
+    "seconds": 9.2,
+    "caption_stats": {
+      "mean_length": 10.878427787934186,
+      "unique_captions": 213,
+      "unique_caption_ratio": 0.19469835466179158,
+      "vocabulary_used": 104
+    },
+    "metrics": {
+      "full": {
+        "BLEU-1": 0.6158971037290075,
+        "BLEU-2": 0.47257643564328355,
+        "BLEU-3": 0.376212328586993,
+        "BLEU-4": 0.3063044008267188,
+        "METEOR": 0.2870846630629062,
+        "ROUGE-L": 0.5224073927809053,
+        "CIDEr": 1.5515743854632749
+      },
+      "clean": {
+        "BLEU-1": 0.5590409590408473,
+        "BLEU-2": 0.38764394656653944,
+        "BLEU-3": 0.28059695571769255,
+        "BLEU-4": 0.20605805601144955,
+        "METEOR": 0.22954110333339603,
+        "ROUGE-L": 0.41363644971028973,
+        "CIDEr": 0.869548775446911
+      }
+    }
+  },
+  {
+    "name": "val_beam3_lp0_tta-none",
+    "checkpoint": "runs/v2_initial/v2_initial_best_ep7.pt",
+    "checkpoint_epoch": 7,
+    "beam_size": 3,
+    "length_penalty": 0.0,
+    "tta": "none",
+    "seconds": 137.1,
+    "caption_stats": {
+      "mean_length": 9.523765996343693,
+      "unique_captions": 141,
+      "unique_caption_ratio": 0.12888482632541134,
+      "vocabulary_used": 96
+    },
+    "metrics": {
+      "full": {
+        "BLEU-1": 0.6685249404849651,
+        "BLEU-2": 0.5335120609799755,
+        "BLEU-3": 0.4409986712647258,
+        "BLEU-4": 0.3690454900351055,
+        "METEOR": 0.29142177394674096,
+        "ROUGE-L": 0.5575076772263563,
+        "CIDEr": 1.852151914171588
+      },
+      "clean": {
+        "BLEU-1": 0.5775828882284206,
+        "BLEU-2": 0.4156565958995886,
+        "BLEU-3": 0.31170966152355845,
+        "BLEU-4": 0.23450182969602468,
+        "METEOR": 0.22522928484142574,
+        "ROUGE-L": 0.42211174255511663,
+        "CIDEr": 0.9428172719407384
+      }
+    }
+  },
+  {
+    "name": "val_beam5_lp0_tta-none",
+    "checkpoint": "runs/v2_initial/v2_initial_best_ep7.pt",
+    "checkpoint_epoch": 7,
+    "beam_size": 5,
+    "length_penalty": 0.0,
+    "tta": "none",
+    "seconds": 145.7,
+    "caption_stats": {
+      "mean_length": 9.344606946983546,
+      "unique_captions": 123,
+      "unique_caption_ratio": 0.11243144424131626,
+      "vocabulary_used": 87
+    },
+    "metrics": {
+      "full": {
+        "BLEU-1": 0.6653841921299352,
+        "BLEU-2": 0.5344055579114271,
+        "BLEU-3": 0.44442918202874465,
+        "BLEU-4": 0.3740963762425916,
+        "METEOR": 0.2900499200371634,
+        "ROUGE-L": 0.5574609910770905,
+        "CIDEr": 1.8523017385200506
+      },
+      "clean": {
+        "BLEU-1": 0.5729548443548761,
+        "BLEU-2": 0.41550461670103794,
+        "BLEU-3": 0.3151486005011159,
+        "BLEU-4": 0.24076733470733244,
+        "METEOR": 0.22304376030677353,
+        "ROUGE-L": 0.4226742892354464,
+        "CIDEr": 0.9451622843421287
+      }
+    }
+  },
+  {
+    "name": "val_beam3_lp0.7_tta-none",
+    "checkpoint": "runs/v2_initial/v2_initial_best_ep7.pt",
+    "checkpoint_epoch": 7,
+    "beam_size": 3,
+    "length_penalty": 0.7,
+    "tta": "none",
+    "seconds": 134.6,
+    "caption_stats": {
+      "mean_length": 10.144424131627057,
+      "unique_captions": 162,
+      "unique_caption_ratio": 0.1480804387568556,
+      "vocabulary_used": 97
+    },
+    "metrics": {
+      "full": {
+        "BLEU-1": 0.6656337465013329,
+        "BLEU-2": 0.5262475741956629,
+        "BLEU-3": 0.4312780566445185,
+        "BLEU-4": 0.35849030647580465,
+        "METEOR": 0.29786587440192164,
+        "ROUGE-L": 0.5574964476581167,
+        "CIDEr": 1.7991994977042676
+      },
+      "clean": {
+        "BLEU-1": 0.591452991452865,
+        "BLEU-2": 0.4200215479008233,
+        "BLEU-3": 0.312014888864611,
+        "BLEU-4": 0.23324152127483797,
+        "METEOR": 0.23249540024157359,
+        "ROUGE-L": 0.4295277432696309,
+        "CIDEr": 0.9622027879799456
+      }
+    }
+  },
+  {
+    "name": "val_beam3_lp1_tta-none",
+    "checkpoint": "runs/v2_initial/v2_initial_best_ep7.pt",
+    "checkpoint_epoch": 7,
+    "beam_size": 3,
+    "length_penalty": 1.0,
+    "tta": "none",
+    "seconds": 149.9,
+    "caption_stats": {
+      "mean_length": 10.43510054844607,
+      "unique_captions": 178,
+      "unique_caption_ratio": 0.16270566727605118,
+      "vocabulary_used": 98
+    },
+    "metrics": {
+      "full": {
+        "BLEU-1": 0.6562681650842224,
+        "BLEU-2": 0.514902295182359,
+        "BLEU-3": 0.4195674589994428,
+        "BLEU-4": 0.34744314286314376,
+        "METEOR": 0.2990740896791233,
+        "ROUGE-L": 0.5542872269342091,
+        "CIDEr": 1.7724208006789473
+      },
+      "clean": {
+        "BLEU-1": 0.5871731008716091,
+        "BLEU-2": 0.4142307831315962,
+        "BLEU-3": 0.3063368680537862,
+        "BLEU-4": 0.22871950797263285,
+        "METEOR": 0.23488370735282396,
+        "ROUGE-L": 0.4298328341966098,
+        "CIDEr": 0.9691752184649273
+      }
+    }
+  },
+  {
+    "name": "val_beam1_lp0_tta-d4",
+    "checkpoint": "runs/v2_initial/v2_initial_best_ep7.pt",
+    "checkpoint_epoch": 7,
+    "beam_size": 1,
+    "length_penalty": 0.0,
+    "tta": "d4",
+    "seconds": 118.0,
+    "caption_stats": {
+      "mean_length": 10.8308957952468,
+      "unique_captions": 184,
+      "unique_caption_ratio": 0.16819012797074953,
+      "vocabulary_used": 105
+    },
+    "metrics": {
+      "full": {
+        "BLEU-1": 0.6234309623430383,
+        "BLEU-2": 0.48325619961713995,
+        "BLEU-3": 0.38873871256137926,
+        "BLEU-4": 0.3200063202169956,
+        "METEOR": 0.29171206990384313,
+        "ROUGE-L": 0.5266871735757791,
+        "CIDEr": 1.5924724037809244
+      },
+      "clean": {
+        "BLEU-1": 0.5645487656817959,
+        "BLEU-2": 0.39744422608059543,
+        "BLEU-3": 0.29112543526949103,
+        "BLEU-4": 0.21727921239408304,
+        "METEOR": 0.23236624173700182,
+        "ROUGE-L": 0.4174294469614134,
+        "CIDEr": 0.9145885220916682
+      }
+    }
+  },
+  {
+    "name": "val_beam3_lp0_tta-d4",
+    "checkpoint": "runs/v2_initial/v2_initial_best_ep7.pt",
+    "checkpoint_epoch": 7,
+    "beam_size": 3,
+    "length_penalty": 0.0,
+    "tta": "d4",
+    "seconds": 132.8,
+    "caption_stats": {
+      "mean_length": 9.521937842778794,
+      "unique_captions": 129,
+      "unique_caption_ratio": 0.11791590493601463,
+      "vocabulary_used": 91
+    },
+    "metrics": {
+      "full": {
+        "BLEU-1": 0.6797901193223052,
+        "BLEU-2": 0.5442474713773724,
+        "BLEU-3": 0.44928410524849316,
+        "BLEU-4": 0.3759993339674191,
+        "METEOR": 0.29623674092432406,
+        "ROUGE-L": 0.5625765242786195,
+        "CIDEr": 1.8673258547758544
+      },
+      "clean": {
+        "BLEU-1": 0.5851834147338245,
+        "BLEU-2": 0.4210674103574679,
+        "BLEU-3": 0.314186133376591,
+        "BLEU-4": 0.23632278436046417,
+        "METEOR": 0.22821139030978527,
+        "ROUGE-L": 0.42255734195684425,
+        "CIDEr": 0.9576790053915287
+      }
+    }
+  }
+]
