@@ -108,9 +108,76 @@ Observations:
 4. **v2 is less rotation-consistent than v1.** Only 46.8% of v2 Initial captions stay identical under rotation or flipping (v1: 62.5%); D4 raises this to 56.0%. Caption quality is nevertheless stable across views: Clean CIDEr of v2 Initial ranges from 0.832 to 0.917 over the 8 views, above the best v1 view. Exact-match consistency also penalises the more varied captions of v2.
 5. **Validation loss and caption metrics disagree.** The model with the lowest validation loss (v2 + D4) is not the one with the best captions (v2 Initial).
 
-Limitation: only `best.pt` (minimum validation loss) and `latest.pt` are kept. Because the v2 + D4 validation loss is nearly flat from epoch 8 to 20, a later epoch could give better captions; this was not tested.
+Limitation: only `best.pt` (minimum validation loss) and `latest.pt` are kept. Because the v2 + D4 validation loss is nearly flat from epoch 8 to 20, a later epoch could give better captions. This is tested in Section 6 below.
 
-## 6. Requirements
+## 6. Checkpoint Selection Analysis
+
+To test whether minimum validation loss selects the epoch with the best captions, both v2 runs were retrained with identical settings while keeping the weights of every epoch, and every epoch was scored with greedy decoding and the unified evaluation.
+
+```bash
+# Same training as train_v2.py, plus runs/<name>/epochs/epoch_XX.pt for every epoch
+python -u -m src.scratch.train_v2_epochs --config configs/scratch/v2_initial.json --output-dir runs/v2_initial_epochs
+python -u -m src.scratch.train_v2_epochs --config configs/scratch/v2_d4.json --output-dir runs/v2_d4_epochs
+
+# Greedy decoding + Full / Clean Validation metrics for every epoch (resumable)
+python -m src.scratch.epoch_eval --run-dir runs/v2_initial_epochs --output results/v2_checkpoint_selection/v2_initial_epochs.json
+python -m src.scratch.epoch_eval --run-dir runs/v2_d4_epochs --output results/v2_checkpoint_selection/v2_d4_epochs.json
+```
+
+`train_v2_epochs.py` only adds the per-epoch snapshots (about 58 MB each); training is unchanged. The retrained runs reproduce the original runs exactly: every epoch's training and validation loss, and the metrics of the loss-selected epochs, match `results/v2_initial/` and `results/v2_d4/`. Only the Validation Set is used.
+
+| Model | Selection | Epoch | Val loss | Full CIDEr | Clean CIDEr | Clean BLEU-4 | Unique captions |
+|---|---|---:|---:|---:|---:|---:|---:|
+| v2 Initial | Min Val loss | 7 | 2.598 | 1.551 | 0.869 | 0.207 | 212 |
+| v2 Initial | Max Clean CIDEr | 17 | 2.667 | 1.926 | **1.116** | 0.250 | 407 |
+| v2 + D4 | Min Val loss | 8 | 2.593 | 1.505 | 0.725 | 0.179 | 192 |
+| v2 + D4 | Max Clean CIDEr | 24 | 2.728 | 2.164 | **1.260** | 0.276 | 299 |
+
+Mean Clean CIDEr over ten-epoch windows:
+
+| Model | Epochs 1–10 | Epochs 11–20 | Epochs 21–30 |
+|---|---:|---:|---:|
+| v2 Initial | 0.708 | 1.001 | 0.930 |
+| v2 + D4 | 0.700 | 0.978 | **1.113** |
+
+Findings:
+
+1. **Minimum validation loss selects checkpoints far too early.** Caption quality keeps improving for about ten epochs after validation loss starts to rise.
+2. **The negative effect of D4 in Section 5 is an artefact of checkpoint selection.** Trained longer, v2 + D4 gives the best captions of all Track A runs.
+3. **Full and Clean CIDEr select the same best epoch** (17 and 24), so Full Validation CIDEr can be used for selection, keeping Clean Validation as a diagnostic subset.
+4. **Single-epoch scores are noisy:** Clean CIDEr changes by about 0.10–0.12 (standard deviation) between consecutive epochs, so the peak values are optimistic and the window means are the more reliable comparison.
+
+A likely cause is that validation loss is teacher-forced against only the first reference caption, while CIDEr scores generated captions against all five references. See Section 4.5.5 of `notebooks/Project_Notebook_v2.ipynb` for plots and discussion.
+
+### 6.1 Decoding and Rotation at the CIDEr-Selected Checkpoints
+
+The decoding comparison (notebook Section 7, `notebooks/Project_Notebook_decoding.ipynb`, `decoding_bootstrap.py`) and the rotation scene analysis (notebook Section 8, `notebooks/Project_Notebook_rotation.ipynb`, `rotation_scene_analysis.py`) were originally run on the loss-selected checkpoints. Their key comparisons were repeated on Epoch 17 (v2 Initial) and Epoch 24 (v2 + D4):
+
+```bash
+python -m src.scratch.beam_search --checkpoint runs/v2_initial_epochs/epochs/epoch_17.pt --beam-sizes 1 3 --output-dir runs/v2_selected/decoding/v2_initial_ep17
+python -m src.scratch.beam_search --checkpoint runs/v2_d4_epochs/epochs/epoch_24.pt --beam-sizes 1 3 --output-dir runs/v2_selected/decoding/v2_d4_ep24
+python -m src.scratch.rotation_eval --checkpoint runs/v2_initial_epochs/epochs/epoch_17.pt --name v2_initial_ep17 --include-flips --output-dir runs/v2_selected/rotation
+python -m src.scratch.rotation_eval --checkpoint runs/v2_d4_epochs/epochs/epoch_24.pt --name v2_d4_ep24 --include-flips --output-dir runs/v2_selected/rotation
+python -m src.scratch.rotation_scene_analysis --model "v2 Initial, Epoch 17" runs/v2_selected/rotation v2_initial_ep17 --model "v2 + D4, Epoch 24" runs/v2_selected/rotation v2_d4_ep24 --output results/v2_checkpoint_selection/selected_scene_analysis.json
+```
+
+The bootstrap pairs are listed in `results/v2_checkpoint_selection/selected_bootstrap.json`.
+
+| Model, checkpoint | Decoding | Clean CIDEr | Names correct scene | Scene stability |
+|---|---|---:|---:|---:|
+| v2 Initial, Ep 7 | Beam 3 (notebook Section 7 recommendation) | 0.953 | — | — |
+| v2 Initial, Ep 17 | Greedy | 1.116 | 65.8% | 79.1% |
+| v2 Initial, Ep 17 | Beam 3 | 1.113 | — | — |
+| **v2 + D4, Ep 24** | **Greedy** | **1.260** | **73.2%** | **91.0%** |
+| v2 + D4, Ep 24 | Beam 3 | 1.271 | — | — |
+
+- Beam size 3 gives no significant Clean gain at either selected checkpoint (p = 0.93 and 0.69), only a significant Full gain, as for v1.
+- v2 + D4 at Epoch 24 names the correct scene more often than v2 Initial (73.2% against 65.8%), reversing the notebook Section 8 result at Epoch 8 (46.0% against 52.6%).
+- v2 + D4 Epoch 24 greedy exceeds v2 Initial Epoch 17 greedy by +0.144 Clean CIDEr (95% CI [+0.043, +0.253]) and the notebook Section 7 recommendation by +0.306 ([+0.205, +0.417]).
+
+Recommended final Track A configuration: **v2 + D4, checkpoint selected by maximum Full Validation CIDEr (Epoch 24), greedy decoding.** See Sections 4.5.6, 4.5.7 and 4.5.9 of the notebook.
+
+## 7. Requirements
 
 - PyTorch and torchvision with CUDA. BF16 requires an Ampere or newer GPU (for example RTX 30-series or A100); otherwise `auto` falls back to FP32.
 - `pycocoevalcap` and Java, for the evaluation run at the end of training (see `docs/EVALUATION_PIPELINE.md`).
