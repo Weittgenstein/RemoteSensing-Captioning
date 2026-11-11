@@ -1,0 +1,314 @@
+{
+  "views": [
+    {
+      "model": "v2_d4_ep24",
+      "checkpoint_epoch": 24,
+      "view": "rot0",
+      "same_caption_as_original": 1.0,
+      "metrics": {
+        "full": {
+          "BLEU-1": 0.6951915991156323,
+          "BLEU-2": 0.566472002093104,
+          "BLEU-3": 0.4711979417773646,
+          "BLEU-4": 0.39559281700270055,
+          "METEOR": 0.3413235967429497,
+          "ROUGE-L": 0.6067833675143381,
+          "CIDEr": 2.163643661501773
+        },
+        "clean": {
+          "BLEU-1": 0.6222868217053057,
+          "BLEU-2": 0.46405322615515343,
+          "BLEU-3": 0.3563723461047284,
+          "BLEU-4": 0.27632336829241266,
+          "METEOR": 0.27699096576368093,
+          "ROUGE-L": 0.47653709014211126,
+          "CIDEr": 1.2597130946388053
+        }
+      }
+    },
+    {
+      "model": "v2_d4_ep24",
+      "checkpoint_epoch": 24,
+      "view": "rot90",
+      "same_caption_as_original": 0.5594149908592322,
+      "metrics": {
+        "full": {
+          "BLEU-1": 0.6900617630543991,
+          "BLEU-2": 0.5625567986962573,
+          "BLEU-3": 0.469104664674727,
+          "BLEU-4": 0.39454646275128175,
+          "METEOR": 0.33422567079072973,
+          "ROUGE-L": 0.6037711877107785,
+          "CIDEr": 2.135391616213
+        },
+        "clean": {
+          "BLEU-1": 0.6091250246887993,
+          "BLEU-2": 0.4518822791602235,
+          "BLEU-3": 0.3470016234959298,
+          "BLEU-4": 0.2689980439505441,
+          "METEOR": 0.2660818751810307,
+          "ROUGE-L": 0.46911291183037657,
+          "CIDEr": 1.2010718684647042
+        }
+      }
+    },
+    {
+      "model": "v2_d4_ep24",
+      "checkpoint_epoch": 24,
+      "view": "rot180",
+      "same_caption_as_original": 0.5539305301645339,
+      "metrics": {
+        "full": {
+          "BLEU-1": 0.6987681970884007,
+          "BLEU-2": 0.5691166854011117,
+          "BLEU-3": 0.47456224018376003,
+          "BLEU-4": 0.3988342187341632,
+          "METEOR": 0.33889299688825364,
+          "ROUGE-L": 0.610468143959168,
+          "CIDEr": 2.155990466629967
+        },
+        "clean": {
+          "BLEU-1": 0.6230025646082811,
+          "BLEU-2": 0.4608582582358111,
+          "BLEU-3": 0.3533668586259381,
+          "BLEU-4": 0.2737849001822378,
+          "METEOR": 0.27091561153135985,
+          "ROUGE-L": 0.4778673746337133,
+          "CIDEr": 1.2231973716282634
+        }
+      }
+    },
+    {
+      "model": "v2_d4_ep24",
+      "checkpoint_epoch": 24,
+      "view": "rot270",
+      "same_caption_as_original": 0.5402193784277879,
+      "metrics": {
+        "full": {
+          "BLEU-1": 0.6967886482448938,
+          "BLEU-2": 0.5677905400666812,
+          "BLEU-3": 0.47282985661100807,
+          "BLEU-4": 0.3969449886388948,
+          "METEOR": 0.3382844434077519,
+          "ROUGE-L": 0.6071971045438338,
+          "CIDEr": 2.1530898848618714
+        },
+        "clean": {
+          "BLEU-1": 0.6225284601556575,
+          "BLEU-2": 0.4629444903151701,
+          "BLEU-3": 0.3544155596720858,
+          "BLEU-4": 0.27514037124068275,
+          "METEOR": 0.27168849481986074,
+          "ROUGE-L": 0.473287272058198,
+          "CIDEr": 1.2637964120858163
+        }
+      }
+    },
+    {
+      "model": "v2_d4_ep24",
+      "checkpoint_epoch": 24,
+      "view": "flip_rot0",
+      "same_caption_as_original": 0.5795246800731262,
+      "metrics": {
+        "full": {
+          "BLEU-1": 0.6966062296605582,
+          "BLEU-2": 0.5686746377330318,
+          "BLEU-3": 0.4748266210832857,
+          "BLEU-4": 0.39977477262847694,
+          "METEOR": 0.3402401144242031,
+          "ROUGE-L": 0.6090821607709623,
+          "CIDEr": 2.17592953222224
+        },
+        "clean": {
+          "BLEU-1": 0.6232111350714323,
+          "BLEU-2": 0.4650409235244016,
+          "BLEU-3": 0.3584413344741969,
+          "BLEU-4": 0.27879896628320067,
+          "METEOR": 0.27549458306422736,
+          "ROUGE-L": 0.47859094064807617,
+          "CIDEr": 1.2780000557895304
+        }
+      }
+    },
+    {
+      "model": "v2_d4_ep24",
+      "checkpoint_epoch": 24,
+      "view": "flip_rot90",
+      "same_caption_as_original": 0.583180987202925,
+      "metrics": {
+        "full": {
+          "BLEU-1": 0.6956196880544787,
+          "BLEU-2": 0.5673340514918063,
+          "BLEU-3": 0.47351288474414505,
+          "BLEU-4": 0.39778304948772475,
+          "METEOR": 0.3388697357782841,
+          "ROUGE-L": 0.6089848668022477,
+          "CIDEr": 2.1223976653971794
+        },
+        "clean": {
+          "BLEU-1": 0.6233611442191849,
+          "BLEU-2": 0.467196485204658,
+          "BLEU-3": 0.3616615258277974,
+          "BLEU-4": 0.28302729387809794,
+          "METEOR": 0.2751667453647669,
+          "ROUGE-L": 0.48227364824761465,
+          "CIDEr": 1.2553139303549798
+        }
+      }
+    },
+    {
+      "model": "v2_d4_ep24",
+      "checkpoint_epoch": 24,
+      "view": "flip_rot180",
+      "same_caption_as_original": 0.5987202925045704,
+      "metrics": {
+        "full": {
+          "BLEU-1": 0.6979572887650234,
+          "BLEU-2": 0.5680230281102895,
+          "BLEU-3": 0.4724531478496357,
+          "BLEU-4": 0.39695445406392604,
+          "METEOR": 0.3383638021025193,
+          "ROUGE-L": 0.6079860000236342,
+          "CIDEr": 2.158187086707205
+        },
+        "clean": {
+          "BLEU-1": 0.6252209781966951,
+          "BLEU-2": 0.46702569360505963,
+          "BLEU-3": 0.36057298020493844,
+          "BLEU-4": 0.28155652842205986,
+          "METEOR": 0.2743779102313478,
+          "ROUGE-L": 0.4803588759450042,
+          "CIDEr": 1.2850195988876552
+        }
+      }
+    },
+    {
+      "model": "v2_d4_ep24",
+      "checkpoint_epoch": 24,
+      "view": "flip_rot270",
+      "same_caption_as_original": 0.5804387568555759,
+      "metrics": {
+        "full": {
+          "BLEU-1": 0.6933407946278033,
+          "BLEU-2": 0.5643698515285335,
+          "BLEU-3": 0.46967575802472455,
+          "BLEU-4": 0.3939164552395489,
+          "METEOR": 0.33521474356672665,
+          "ROUGE-L": 0.6047252105760837,
+          "CIDEr": 2.1283760883919007
+        },
+        "clean": {
+          "BLEU-1": 0.6182033096925496,
+          "BLEU-2": 0.4575502772223292,
+          "BLEU-3": 0.3518873159567309,
+          "BLEU-4": 0.27398014805944965,
+          "METEOR": 0.2689124852135418,
+          "ROUGE-L": 0.47470643044803595,
+          "CIDEr": 1.2336692835146676
+        }
+      }
+    }
+  ],
+  "changed_examples": {
+    "318": {
+      "rot0": "many buildings and some green trees are in two sides of a railway station .",
+      "rot90": "many buildings and some green trees are in two sides of a railway station .",
+      "rot180": "some buildings and green trees are in an industrial area .",
+      "rot270": "many buildings and some green trees are in an industrial area .",
+      "flip_rot0": "many buildings and some green trees are in two sides of a railway station .",
+      "flip_rot90": "many buildings and some green trees are in two sides of a railway station .",
+      "flip_rot180": "many buildings are in an industrial area .",
+      "flip_rot270": "some buildings and green trees are in an industrial area ."
+    },
+    "319": {
+      "rot0": "many planes are in an airport near some buildings and green trees .",
+      "rot90": "many buildings are in two sides of a railway station .",
+      "rot180": "many planes are in an airport near some buildings and green trees .",
+      "rot270": "many buildings are in an industrial area .",
+      "flip_rot0": "many buildings and some green trees are in a resort .",
+      "flip_rot90": "a large number of trees were planted around the factory .",
+      "flip_rot180": "many buildings are in a commercial area .",
+      "flip_rot270": "many buildings are in an industrial area ."
+    },
+    "320": {
+      "rot0": "some planes are near a terminal in an airport .",
+      "rot90": "many planes are in an airport near some buildings and green trees .",
+      "rot180": "some planes are near a terminal in an airport .",
+      "rot270": "some planes are near a terminal in an airport .",
+      "flip_rot0": "many planes are in an airport near some buildings and green trees .",
+      "flip_rot90": "some planes are near a terminal in an airport .",
+      "flip_rot180": "some planes are near a terminal in an airport .",
+      "flip_rot270": "some planes are near a terminal in an airport ."
+    },
+    "321": {
+      "rot0": "many planes are near a terminal in an airport .",
+      "rot90": "many buildings and some bareland are in an industrial area .",
+      "rot180": "many white waves are in an ocean near a beach and some green trees .",
+      "rot270": "many buildings are in an industrial area .",
+      "flip_rot0": "many planes are in an airport near some buildings and green trees .",
+      "flip_rot90": "many buildings are in an industrial area .",
+      "flip_rot180": "white waves in green ocean is near yellow beach and green trees .",
+      "flip_rot270": "many buildings are in an industrial area ."
+    },
+    "322": {
+      "rot0": "a large building is near a road and several cars .",
+      "rot90": "many buildings and some green trees are in an industrial area .",
+      "rot180": "many buildings and some green trees are in an industrial area .",
+      "rot270": "many buildings are in an industrial area .",
+      "flip_rot0": "many buildings and some green trees are in two sides of a railway station .",
+      "flip_rot90": "many buildings are in an industrial area .",
+      "flip_rot180": "many buildings are in an industrial area .",
+      "flip_rot270": "a large number of trees were planted around the factory ."
+    },
+    "323": {
+      "rot0": "many buildings are in an industrial area .",
+      "rot90": "many buildings are in two sides of a railway station .",
+      "rot180": "many buildings are in an industrial area .",
+      "rot270": "some buildings are in an industrial area .",
+      "flip_rot0": "some buildings are in an industrial area .",
+      "flip_rot90": "some buildings are in two sides of a railway station .",
+      "flip_rot180": "many buildings are in two sides of a railway station .",
+      "flip_rot270": "many buildings are in an industrial area ."
+    },
+    "324": {
+      "rot0": "many buildings are in an industrial area .",
+      "rot90": "many buildings are in two sides of a railway station .",
+      "rot180": "many buildings are in two sides of a railway station .",
+      "rot270": "many buildings are in two sides of a railway station .",
+      "flip_rot0": "many buildings are in two sides of a railway station .",
+      "flip_rot90": "many buildings are in two sides of a railway station .",
+      "flip_rot180": "many buildings are in two sides of a railway station .",
+      "flip_rot270": "many buildings are in two sides of a railway station ."
+    },
+    "325": {
+      "rot0": "a baseball field is near some green trees and a road .",
+      "rot90": "a baseball field is near some green trees and a road .",
+      "rot180": "a small bridge is on a river with many buildings on two sides of it .",
+      "rot270": "a large number of trees were planted around the overpass .",
+      "flip_rot0": "a baseball field is near some green trees and a road .",
+      "flip_rot90": "a baseball field is near some green trees and a road .",
+      "flip_rot180": "a bridge is on a river with some green trees in two sides of it .",
+      "flip_rot270": "a baseball field is near some green trees and a road ."
+    },
+    "326": {
+      "rot0": "many planes are in an airport near some buildings and green trees .",
+      "rot90": "many planes are in an airport near some buildings and green trees .",
+      "rot180": "some buildings and green trees are in an industrial area .",
+      "rot270": "some buildings and green trees are near a square .",
+      "flip_rot0": "many planes are in an airport near some buildings and green trees .",
+      "flip_rot90": "some buildings and green trees are near a square .",
+      "flip_rot180": "some buildings and green trees are in an industrial area .",
+      "flip_rot270": "some buildings and green trees are in two sides of a road in a medium residential area ."
+    },
+    "327": {
+      "rot0": "many planes are in an airport near some buildings and green trees .",
+      "rot90": "many buildings are in an industrial area .",
+      "rot180": "many buildings are in an industrial area .",
+      "rot270": "many buildings are in an industrial area .",
+      "flip_rot0": "many buildings are in an industrial area .",
+      "flip_rot90": "many buildings are in an industrial area .",
+      "flip_rot180": "many buildings are in an industrial area .",
+      "flip_rot270": "many planes are in an airport near some buildings and green trees ."
+    }
+  }
+}
