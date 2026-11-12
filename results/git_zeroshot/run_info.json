@@ -10,7 +10,7 @@
   "min_text_len": 5,
   "repetition_penalty": 1.2,
   "num_workers": 0,
-  "output_dir": "c:\\Users\\ichen\\Documents\\UNSW\\COMP9444\\RemoteSensing-Captioning\\results\\git_zeroshot",
-  "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
-  "torch": "2.15.0+cu132"
+  "output_dir": "/content/drive/MyDrive/RemoteSensing-Captioning/results/git_zeroshot",
+  "gpu": "Tesla T4",
+  "torch": "2.14.1+cu130"
 }
