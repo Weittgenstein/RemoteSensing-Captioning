@@ -224,3 +224,7 @@ __marimo__/
 /checkpoints/
 /outputs/
 /runs/
+results/**/best/
+*.safetensors
+*.pt
+*.bin
