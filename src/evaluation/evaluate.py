@@ -3,9 +3,9 @@ import argparse
 import json
 from pathlib import Path
 
+import src.finetuning.meteor_fix
 from src.evaluation.references import load_reference_sets
 from src.evaluation.metrics import compute_coco_metrics
-
 
 def load_predictions(path):
     with Path(path).open(encoding="utf-8") as f:
