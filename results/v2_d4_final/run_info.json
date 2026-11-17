@@ -1,0 +1,50 @@
+{
+  "experiment": "v2_d4_final",
+  "status": "Track A final model (work.txt 8.1). Configuration frozen before Test Set evaluation; test results are not used for any further selection.",
+  "model": "Random-init ResNet18 encoder (conv1-layer4) + 2-layer Transformer Decoder (v1)",
+  "architecture": "v2_resnet18",
+  "parameters": 14408099,
+  "dataset": "RSICD",
+  "augmentation": "d4",
+  "training_config": "configs/scratch/v2_d4.json",
+  "training_command": "python -u -m src.scratch.train_v2_epochs --config configs/scratch/v2_d4.json --output-dir runs/v2_d4_epochs",
+  "seed": 42,
+  "epochs_trained": 30,
+  "checkpoint_epoch": 24,
+  "checkpoint_train_loss": 0.9449729622087579,
+  "checkpoint_val_loss": 2.7276053227963657,
+  "checkpoint_selection": "maximum Full Validation CIDEr (greedy), see results/v2_checkpoint_selection/v2_d4_epochs.json",
+  "checkpoint_file": "v2_d4_epoch24.pt (GitHub Release v1.0.0)",
+  "checkpoint_sha256": "dc82fcfffecc2fee0feb5ca8be20fd9e51df23474a2f78dcbb34d779348d34df",
+  "checkpoint_size_bytes": 57759733,
+  "code_commit": "c77e98a (train_v2_epochs.py, epoch_eval.py)",
+  "decoding": "greedy (beam size 1, no length penalty, no TTA)",
+  "test_command": "python -m src.scratch.beam_search --checkpoint runs/v2_d4_epochs/epochs/epoch_24.pt --split test --allow-test --beam-sizes 1 --output-dir runs/v2_final_test",
+  "evaluation": "src.evaluation.evaluate (unified COCO pipeline, with src.finetuning.meteor_fix)",
+  "validation": {
+    "full_CIDEr": 2.163643661501773,
+    "clean_CIDEr": 1.2597130946388053,
+    "clean_BLEU-4": 0.27632336829241266
+  },
+  "test_images": 1093,
+  "test_metrics": {
+    "BLEU-1": 0.6249890624923058,
+    "BLEU-2": 0.4551298824952917,
+    "BLEU-3": 0.3536689425579157,
+    "BLEU-4": 0.28518555852201016,
+    "METEOR": 0.25067446769554197,
+    "ROUGE-L": 0.46804577350939186,
+    "CIDEr": 0.7437996263482006
+  },
+  "test_caption_stats": {
+    "mean_length": 10.83623055809698,
+    "unique_captions": 291,
+    "unique_caption_ratio": 0.26623970722781337,
+    "vocabulary_used": 138
+  },
+  "test_decoding_seconds": 11.3,
+  "python": "3.11.5",
+  "pytorch": "2.4.1+cu121",
+  "cuda": "12.1",
+  "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU"
+}

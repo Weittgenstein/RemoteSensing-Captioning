@@ -177,6 +177,31 @@ The bootstrap pairs are listed in `results/v2_checkpoint_selection/selected_boot
 
 Recommended final Track A configuration: **v2 + D4, checkpoint selected by maximum Full Validation CIDEr (Epoch 24), greedy decoding.** See Sections 4.5.6, 4.5.7 and 4.5.9 of the notebook.
 
+### 6.2 Final Test Evaluation
+
+The Track A final configuration was frozen on the Validation Set (work.txt 8.1) and evaluated once on the Test Set (1,093 images) with the unified evaluation pipeline. The test results are not used for any further selection.
+
+```bash
+python -m src.scratch.beam_search --checkpoint runs/v2_d4_epochs/epochs/epoch_24.pt --split test --allow-test --beam-sizes 1 --output-dir runs/v2_final_test
+```
+
+| Model | Split | BLEU-1 | BLEU-4 | METEOR | ROUGE-L | CIDEr |
+|---|---|---:|---:|---:|---:|---:|
+| v2 + D4, Epoch 24, greedy | Test (Full, 1,093) | 0.625 | 0.285 | 0.251 | 0.468 | 0.744 |
+
+Files: `results/v2_d4_final/` (`test_predictions.json`, `test_metrics.json`, `val_metrics.json`, `run_info.json`). The checkpoint is `v2_d4_epoch24.pt` in GitHub Release `v1.0.0` (SHA-256 `dc82fcfffecc2fee0feb5ca8be20fd9e51df23474a2f78dcbb34d779348d34df`). Load it with:
+
+```python
+import torch
+from src.scratch.resnet_model import build_model
+
+ckpt = torch.load("v2_d4_epoch24.pt", map_location="cpu", weights_only=True)
+model = build_model(ckpt["model_config"])
+model.load_state_dict(ckpt["model_state"])
+model.eval()
+itos = ckpt["itos"]  # index -> token vocabulary (1,891 tokens)
+```
+
 ## 7. Requirements
 
 - PyTorch and torchvision with CUDA. BF16 requires an Ampere or newer GPU (for example RTX 30-series or A100); otherwise `auto` falls back to FP32.
