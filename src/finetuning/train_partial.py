@@ -50,8 +50,10 @@ from src.evaluation.references import load_reference_sets
 RESULTS = Path(PROJECT_ROOT/"results")
 RESULTS.mkdir(parents=True, exist_ok=True)
 
+# evaluation metrics used in unified evaluation pipeline
 METRICS = ["BLEU-1", "BLEU-2", "BLEU-3", "BLEU-4", "METEOR", "ROUGE-L", "CIDEr"]
 MODEL = "Salesforce/blip-image-captioning-base"
+# D4 dihedral group for augmentation
 ROTATIONS = [None, Image.Transpose.ROTATE_90, Image.Transpose.ROTATE_180, Image.Transpose.ROTATE_270]
 VIEWS = [
     ("rot0", None),
@@ -76,6 +78,7 @@ class PartialTrainConfig:
     model_name: str = MODEL
     data_dir: str | None = None
     output_dir: str = str(RESULTS/"blip_partial_freeze_encoder")
+    # decoder_only: freeze ViT, train MED. Lora: freeze all, PEFT on attention Query/Value
     partial_mode: str = "decoder_only"
     epochs: int = 8
     patience: int = 3
@@ -85,6 +88,7 @@ class PartialTrainConfig:
     weight_decay: float = 0.05
     warmup_ratio: float = 0.05
     max_grad_norm: float = 1.0
+    # ablation
     rotate_aug: bool = False
     scale_aug: bool = False
     scale_range: tuple = (0.75, 1.25)
@@ -95,12 +99,14 @@ class PartialTrainConfig:
     num_workers: int = 2
     seed: int = 42
 
+    # decoding params matching with zero-shot
     num_beams: int = 3
     max_gen_len: int = 30
     min_gen_len: int = 5
     repetition_penalty: float = 1.2
     eval_batch_size: int = 32
 
+    # LoRA params
     lora_r: int = 16
     lora_alpha: int = 32
     lora_dropout: float = 0.05
@@ -145,6 +151,7 @@ def clean_caption(caption):
     return caption.rstrip(" .")
 
 def val_cider_ptb(preds, refs):
+    # PTB CIDEr used on val generations which is used to pick best of each epoch
     from pycocoevalcap.cider.cider import Cider
     from pycocoevalcap.tokenizer.ptbtokenizer import PTBTokenizer
 
@@ -192,6 +199,7 @@ def scale_augment(image, scale_range=(0.75, 1.25)):
     canvas.paste(resized, ((w - nw) // 2, (h - nh) // 2))
     return canvas
 
+# wrapper for training set with different augmentation options
 class CaptionTrainSet(Dataset):
     def __init__(self, split, data_dir, sampling="random", rotate_aug=True,
                 scale_aug=False, scale_range=(0.75, 1.25), scale_prob=0.5):
@@ -205,7 +213,7 @@ class CaptionTrainSet(Dataset):
         self.categories = []
         for record in self.base.records:
             caps = [clean_caption(s["raw"]) for s in record["sentences"]]
-            caps = [c for c in dict.fromkeys(caps) if c]  # dedupe, keep order
+            caps = [c for c in dict.fromkeys(caps) if c]
             self.captions.append(caps)
             self.categories.append(scene_category(record["filename"]))
 
@@ -357,6 +365,7 @@ def cached_predictions(path, num_images, generate):
 def same_caption_rate(preds, original):
     return sum(preds[i] == original[i] for i in original) / len(original)
 
+# getting metrics for different categories for analysis
 def category_metrics(references, preds, filenames, min_n):
     _, per_image = compute_coco_metrics(references, preds)
     by_category = defaultdict(list)
@@ -372,6 +381,7 @@ def category_metrics(references, preds, filenames, min_n):
         report[category] = {"num_images": len(ids), "metrics": scores}
     return report
 
+# ablation runs
 def run_ambiguity_challenges(model, processor, config, device, output_dir, split=CHALLENGE_SPLIT,
                              checkpoint_epoch=None, include_flips=True, min_n=5,
                              rotation_dir=None):
@@ -386,6 +396,7 @@ def run_ambiguity_challenges(model, processor, config, device, output_dir, split
                  for r in RSICDDataset(split=split, data_dir=config.data_dir).records}
     views = VIEWS if include_flips else VIEWS[:4]
 
+    # compare rotated and/or flipped images with original image to see changes
     rotation_preds, rows = {}, []
     for view, _ in views:
         path = rotation_dir/f"{tag}_{view}_predictions.json"
@@ -415,6 +426,7 @@ def run_ambiguity_challenges(model, processor, config, device, output_dir, split
     rotated = [r["same_caption_as_original"] for r in rows if r["view"] != "rot0"]
     print(f"Mean consistency over rotated views: {sum(rotated) / len(rotated):.1%}")
 
+    # scale differences
     scale_report = {}
     for scale in SCALES:
         if scale == 1.0:
@@ -487,9 +499,10 @@ def make_collator(processor, max_len, bos_id):
             return_tensors = "pt"
         )
 
+        # HuggingFace BLIP needs BOS to be at position 0
         enc["input_ids"][:, 0] = bos_id
         labels = enc["input_ids"].clone()
-        # ensures paddign does not contribute to loss
+        # ensures padding does not contribute to loss
         labels[enc["attention_mask"] == 0] = -100
         enc["labels"] = labels
         return enc
@@ -504,6 +517,7 @@ def build_optimiser(model, config):
     for name, param in model.named_parameters():
         if not param.requires_grad:
             continue
+        # decoder-only: no weight decay on bias and LayerNorm
         no_decay_param = param.ndim < 2 or "norm" in name.lower() or name.endswith("bias")
         groups.setdefault(no_decay_param, []).append(param)
     
@@ -537,6 +551,7 @@ def val_preds_and_refs(model, processor, val_set, config, device, amp):
 
     return preds, refs
 
+# using a balanced sample for ablation study on category balance
 def make_balanced_sampler(train_dataset, seed):
     counts = Counter(train_dataset.index_categories)
     weights = torch.tensor([1.0/counts[c] for c in train_dataset.index_categories], dtype=torch.double)
@@ -574,6 +589,7 @@ def train_partial(config):
     history = []
     best_dir = output_dir/"best"
 
+    # training each epoch and selecting best based on CIDEr score
     for epoch in range(config.epochs):
         model.train()
         t0, running_loss, num_batches = time.time(), 0.0, 0
