@@ -1,6 +1,7 @@
 ---
 title: Aerial Image Captioning
 sdk: gradio
+license: mit
 sdk_version: 6.33.1
 app_file: app.py
 python_version: "3.13"
@@ -17,7 +18,7 @@ python -m pip install -r demo/requirements.txt
 python demo/app.py
 ```
 
-Open the local address printed by Gradio. For private repositories, first run `hf auth login` with read access to both models. The app downloads only JSON files and safetensors at the revisions in [app.py](app.py). The scratch implementation comes from the [epoch 24 export](https://huggingface.co/Magicka-AI/rsicd-resnet18-transformer/blob/a6530485b59a34325e573de1d79ecac77f2ca95d/inference.py).
+Open the local address printed by Gradio. The app downloads only JSON files and safetensors at the revisions in [app.py](app.py). The scratch implementation comes from the [epoch 24 export](https://huggingface.co/Magicka-AI/rsicd-resnet18-transformer/blob/a6530485b59a34325e573de1d79ecac77f2ca95d/inference.py).
 
 ## Offline use and regression check
 
@@ -30,6 +31,10 @@ python demo/app.py
 ```
 
 The check compares six generated captions with the saved test predictions. Try both airports to see why a higher average score can still leave a particular scene mislabelled. The three local examples come from [RSICD](https://github.com/201528014227051/RSICD_optimal).
+
+## License
+
+The [MIT License](https://github.com/Weittgenstein/RemoteSensing-Captioning/blob/main/LICENSE) covers the demo code and the scratch checkpoint. The [BLIP checkpoint](https://huggingface.co/Magicka-AI/blip-base-rsicd#license) uses BSD-3-Clause. Review the [third-party notices](https://github.com/Weittgenstein/RemoteSensing-Captioning/blob/main/THIRD_PARTY_NOTICES.md) before reusing weights or examples.
 
 ## Running on Spaces
 

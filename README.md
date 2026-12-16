@@ -36,7 +36,7 @@ Fine-tuned BLIP led on all seven metrics. The two trained systems also differ in
 | [ResNet18–Transformer](https://huggingface.co/Magicka-AI/rsicd-resnet18-transformer) | From scratch, epoch 24 | Greedy | [PyTorch script](https://huggingface.co/Magicka-AI/rsicd-resnet18-transformer#run-on-one-image) |
 | [BLIP-base](https://huggingface.co/Magicka-AI/blip-base-rsicd) | Full fine-tuning, epoch 3 | Beam width 3 | [Transformers example](https://huggingface.co/Magicka-AI/blip-base-rsicd#generate-a-caption) |
 
-To compare both captions on your own image, run the [Gradio demo](demo/) on CPU in a fresh Python 3.13 environment. For private checkpoints, sign in with `hf auth login` after installing the dependencies.
+To compare both captions on your own image, run the [Gradio demo](demo/) on CPU in a fresh Python 3.13 environment.
 
 ```bash
 python -m pip install -r demo/requirements.txt
@@ -90,8 +90,12 @@ Cite the project using [CITATION.cff](CITATION.cff) or the following BibTeX entr
 }
 ```
 
-### Sources and reuse
+### Sources
 
 The images above come from [RSICD, Lu et al.](https://doi.org/10.1109/TGRS.2017.2776321). We used the released [BLIP](https://proceedings.mlr.press/v162/li22n.html) and [GIT](https://arxiv.org/abs/2205.14100) checkpoints and the [COCO caption evaluation](https://arxiv.org/abs/1504.00325) metrics.
 
-The [BLIP-base checkpoint](https://huggingface.co/Salesforce/blip-image-captioning-base) carries a BSD-3-Clause notice. See the [original RSICD repository](https://github.com/201528014227051/RSICD_optimal) for image sources and dataset access. The team has not specified a separate reuse licence for its code or trained weights.
+## License
+
+The [MIT License](LICENSE) covers our original code, documentation, Gradio demo and ResNet18–Transformer weights. Our [fine-tuned BLIP checkpoint](https://huggingface.co/Magicka-AI/blip-base-rsicd) uses BSD-3-Clause. Keep the [Salesforce notice](https://huggingface.co/Magicka-AI/blip-base-rsicd/blob/main/NOTICE.txt) with the BLIP release.
+
+See [third-party notices](THIRD_PARTY_NOTICES.md) for Salesforce’s research-use statement and the separate terms that apply to RSICD images, annotations and externally sourced figures.
