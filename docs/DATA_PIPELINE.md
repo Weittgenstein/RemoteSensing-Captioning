@@ -1,168 +1,61 @@
-# RSICD Data Pipeline
+# RSICD data and environment
 
-## 1. Overview
+[Overview](../README.md) · [Scoring](EVALUATION_PIPELINE.md) · [Scratch models](SCRATCH.md) · [Pretrained models](FINETUNING.md)
 
-This document describes the shared data pipeline for the Remote Sensing Image Captioning project.
+Choose the smallest setup for what you want to do. All shell commands in these guides run from the repository root.
 
-Both the **From-Scratch** and **VLM Fine-tuning** tracks use the same dataset and predefined train/validation/test splits to ensure consistent and reproducible experiments.
+| Task | Local files | Runtime |
+|---|---|---|
+| Read the [executed notebook](../notebooks/Project_Notebook_Final.ipynb) | Saved notebook only | Notebook viewer |
+| Audit caption overlap | Annotation JSON | Python standard library |
+| [Rescore saved predictions](EVALUATION_PIPELINE.md) | Annotation JSON and tracked prediction files | Python, pycocoevalcap and Java |
+| Regenerate the notebook figures | JSON, extracted images, repository including results and figures | Python with the analysis dependencies below |
+| Train or generate new captions | Same dataset, plus model weights for pretrained runs | PyTorch, scoring tools and preferably a CUDA GPU |
 
-## 2. Dataset
+## Set up the data
 
-**Dataset:** Remote Sensing Image Captioning Dataset (RSICD)
+Download the annotations and image archive from the [RSICD authors](https://github.com/201528014227051/RSICD_optimal). Keep the original filenames and split assignments. Extract the JPEGs once under `data/rsicd/`.
 
-**Source:** https://github.com/201528014227051/RSICD_optimal
-
-| Split | Images |
-|---|---:|
-| Train | 8,734 |
-| Validation | 1,094 |
-| Test | 1,093 |
-| Total | 10,921 |
-
-Each image has a resolution of 224 × 224 pixels and five reference captions.
-
-We retain the original dataset splits and annotations. Note that multiple reference captions for the same image may be identical.
-
-## 3. Local Data Setup
-
-Download the following files from the dataset repository:
-
-- `dataset_rsicd.json`
-- `RSICD_images.zip`
-
-Place the annotations and extracted images under:
-
-`data/rsicd/`
-
-The data directory is excluded from Git tracking. Each team member should download the dataset locally.
-
-The shared Dataset class automatically searches for image files under the data directory.
-
-## 4. Shared Dataset Interface
-
-**Module:** `src/data/rsicd_dataset.py`
-
-The `RSICDDataset` class provides a unified interface for loading images and their reference captions.
-
-Usage:
-
-```python
-from src.data.rsicd_dataset import RSICDDataset
-
-train_dataset = RSICDDataset(split="train")
-val_dataset = RSICDDataset(split="val")
-test_dataset = RSICDDataset(split="test")
-
-sample = train_dataset[0]
-
-print(sample["image_id"])
-print(sample["filename"])
-print(sample["image"].size)
-print(sample["references"])
+```text
+data/rsicd/
+├── dataset_rsicd.json
+└── RSICD_images/
+    ├── 00001.jpg
+    ├── airport_348.jpg
+    └── ...
 ```
 
-Each sample returns:
+The loader searches subdirectories by filename. Duplicate basenames raise an error, and a ZIP alone is insufficient. The evaluator resolves the annotation file relative to the repository even if a training command accepts a custom data path.
 
-| Field | Type | Description |
-|---|---|---|
-| `image_id` | `int` | Unique image identifier |
-| `filename` | `str` | Image filename |
-| `image` | `PIL.Image` | RGB image |
-| `references` | `list[str]` | Five reference captions |
+## Run the notebook
 
-## 5. DataLoader Usage
+For a new Linux or WSL environment, start with Python 3.11 or newer. The [requirements](../requirements.txt) cover both training tracks. They list dependencies across the different training environments, without pinning a particular CUDA build.
 
-Use `collate_raw_batch()` to batch multiple samples.
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m src.data.inspect_dataset
+python -m jupyter lab notebooks/Project_Notebook_Final.ipynb
+```
+
+For analysis alone, the Python packages `torch numpy Pillow pandas matplotlib Jinja2 jupyterlab ipykernel` suffice. Select the kernel from the same environment. Run all cells with `RUN_GIT_ZERO_SHOT`, `RETRAIN_PARTIAL` and `RUN_CHALLENGES` left at `False`. This regenerates the analysis from saved records without training, downloading weights or invoking Java. Optional experiment cells may write under `results/`. Use the CLI guides for separate runs under `runs/`.
+
+The [integrity check](../src/data/inspect_dataset.py) decodes every image and reports missing or unexpected files. Expect 10,921 RGB images at 224 × 224 pixels and 54,605 captions. The official training, validation and test splits contain 8,734, 1,094 and 1,093 images respectively.
+
+## Load one batch
 
 ```python
 from torch.utils.data import DataLoader
+from src.data.rsicd_dataset import RSICDDataset, collate_raw_batch
 
-from src.data.rsicd_dataset import (
-    RSICDDataset,
-    collate_raw_batch,
-)
-
-dataset = RSICDDataset(split="train")
-
-loader = DataLoader(
-    dataset,
-    batch_size=4,
-    shuffle=True,
-    collate_fn=collate_raw_batch,
-)
-
+dataset = RSICDDataset("train")
+loader = DataLoader(dataset, batch_size=4, shuffle=True, collate_fn=collate_raw_batch)
 batch = next(iter(loader))
-
-images = batch["images"]
-references = batch["references"]
-image_ids = batch["image_ids"]
+print(batch["image_ids"][0], batch["filenames"][0])
+print(batch["images"][0].size, batch["references"][0])
 ```
 
-The batch contains:
+[RSICDDataset](../src/data/rsicd_dataset.py) returns a PIL RGB image, its original `imgid`, the filename and five raw captions. The scratch pipeline scales pixels to [0, 1] and builds a word vocabulary from training captions only. BLIP uses its own processor and tokenizer.
 
-| Field | Type |
-|---|---|
-| `image_ids` | `list[int]` |
-| `filenames` | `list[str]` |
-| `images` | `list[PIL.Image]` |
-| `references` | `list[list[str]]` |
-
-**Important:** The DataLoader returns raw PIL images and reference captions, not preprocessed model tensors.
-
-## 6. Model-Specific Preprocessing
-
-The two tracks share the same data-loading interface but may use different preprocessing methods.
-
-**Track A — From Scratch**
-
-- Custom image transformations and normalization
-- Custom vocabulary and tokenization
-- Caption padding and attention masks
-- Training sample preparation
-
-**Track B — VLM Fine-tuning**
-
-- Pretrained model-specific image processor
-- Corresponding tokenizer
-- Model-specific training labels and batch preparation
-
-Both tracks should preserve `image_id` for unified evaluation.
-
-## 7. Dataset and Evaluation Rules
-
-- Use the predefined RSICD train/validation/test splits.
-- Do not create independent random splits.
-- Use training data for model fitting.
-- Use validation data for model selection and hyperparameter tuning.
-- Reserve the test set for final evaluation.
-- Preserve all five original reference captions for evaluation.
-- Record any model-specific caption preprocessing or sampling strategy.
-
-## 8. Dataset Verification
-
-The dataset inspection script is available at:
-
-`src/data/inspect_dataset.py`
-
-Run it from the project root:
-
-```bash
-python src/data/inspect_dataset.py
-```
-
-Current verification results:
-
-- 10,921 annotated images and corresponding image files
-- No missing or unreferenced image files
-- All images have resolution 224 × 224
-- 54,605 reference captions
-- No empty captions
-- Average caption length: 10.55 tokens
-
-## 9. Unified Evaluation
-
-A shared evaluation pipeline will be provided under `src/evaluation/`.
-
-Both model tracks will generate captions associated with their original image IDs, allowing evaluation against the same reference captions and metrics.
-
-The evaluation interface and metric implementations will be documented separately when completed.
+There are five annotation slots per image, but 4,853 images have only one distinct caption and just 724 have five. Full BLIP fine-tuning samples from cleaned, deduplicated training captions. Scoring preserves all five references, including repeated sentences. See the [overlap audit](EVALUATION_PIPELINE.md) for how repeated text affects interpretation.

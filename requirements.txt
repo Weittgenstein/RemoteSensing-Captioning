@@ -1,0 +1,16 @@
+# Notebook, scratch training and shared scoring. Java is required for scoring.
+torch
+torchvision
+numpy
+Pillow
+pandas
+matplotlib
+Jinja2
+jupyterlab
+ipykernel
+pycocoevalcap==1.2
+
+# Pretrained models and LoRA
+transformers
+tqdm
+peft

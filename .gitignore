@@ -225,6 +225,10 @@ __marimo__/
 /outputs/
 /runs/
 results/**/best/
+
+# Per-view caches from robustness checks. Keep original predictions and summaries.
+/results/rotation_eval/*_predictions.json
+/results/*/val_scale*_predictions.json
 *.safetensors
 *.pt
 *.bin
