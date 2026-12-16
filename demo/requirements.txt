@@ -1,0 +1,6 @@
+gradio==6.33.1
+transformers==5.22.1
+torch
+torchvision
+safetensors
+Pillow

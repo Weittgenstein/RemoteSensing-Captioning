@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Please cite this software when using the captioners or the evaluation pipeline."
+title: "Remote Sensing Image Captioning on RSICD"
+type: software
+authors:
+  - given-names: Linwei
+    family-names: Song
+  - given-names: Lang
+    family-names: Cen
+  - given-names: Ivan Lun Hui
+    family-names: Chen
+  - given-names: Jingdong
+    family-names: Zhang
+  - given-names: Qingyu
+    family-names: Zhu
+repository-code: "https://github.com/Weittgenstein/RemoteSensing-Captioning"
+url: "https://huggingface.co/collections/Magicka-AI/remote-sensing-image-captioning"
